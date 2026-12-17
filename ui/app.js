@@ -29,6 +29,7 @@
     ai: "IA no Celular",
     harness: "Assistente",
     kernels: "Kernels & Root",
+    mdm: "MDM & Vendas",
     flash: "Flash & Firmware",
     system: "Sistema"
   };
@@ -41,6 +42,7 @@
     ai: "assets/icons/icon-ai.png",
     harness: "assets/icons/icon-harness.png",
     kernels: "assets/icons/icon-kernels.png",
+    mdm: "assets/icons/icon-mdm.png",
     flash: "assets/icons/icon-flash.png",
     system: "assets/icons/icon-system.png"
   };
@@ -68,6 +70,8 @@
         send("ipsw-load-catalog", { identifier: id });
       }
     }
+    if (group === "system" && tabName === "drivers") { send("drivers-status"); ensureDeviceDatabaseLoaded(); }
+    if (group === "system" && tabName === "contas") send("store-status");
     if (group === "system" && tabName === "emulador") send("emu-list");
     if (group === "system" && tabName === "sobre") send("update-check", { manual: false });
   }
@@ -191,6 +195,7 @@
     if (name === "backups") send("load-backups");
     if (name === "ai") send("ai-status");
     if (name === "kernels") { send("kernel-probe"); send("ports-refresh", { includeFastboot: true }); }
+    if (name === "mdm") { send("finance-list"); }
     if (name === "flash") { send("odin-status"); send("ports-refresh", { includeFastboot: true }); }
     if (name === "system") { send("mcp-info"); send("emu-list"); }
     if (name === "apps") {
@@ -1723,6 +1728,7 @@
       case "save-backup-settings": send("save-backup-settings", { cloudFolder: $("#cloud-folder").value.trim(), rcloneRemote: $("#rclone-remote").value.trim(), backupToCloud: $("#backup-to-cloud").checked }); break;
       case "ai-refresh": send("ai-status"); break;
       case "ai-import-runtime": send("ai-import-runtime"); break;
+      case "ai-auto-install-runtime": send("ai-auto-install-runtime"); break;
       case "ai-import-model": send("ai-import-model"); break;
       case "ai-delete-model": send("ai-delete-model", { fileName: $("#ai-model-select").value }); break;
       case "ai-download-custom": send("ai-download-model", { customUrl: $("#ai-custom-url").value.trim() }); break;
@@ -1900,18 +1906,6 @@
     document.documentElement.classList.toggle("density-compact", e.currentTarget.value === "compact");
   });
   $("#devdb-search")?.addEventListener("input", renderDeviceDatabase);
-  document.addEventListener("click", e => {
-    const t = e.target instanceof Element ? e.target.closest(".seg-tab[data-subtab]") : null;
-    if (!t) return;
-    if (t.dataset.subtab === "drivers") {
-      send("drivers-status");
-      ensureDeviceDatabaseLoaded();
-    } else if (t.dataset.subtab === "contas") {
-      send("store-status");
-    } else if (t.dataset.subtab === "vendas") {
-      send("finance-list");
-    }
-  });
   const sparkSamples = [];
   function recordSparkSample(battRaw, tempRaw) {
     const b = parseInt(String(battRaw || ""), 10);

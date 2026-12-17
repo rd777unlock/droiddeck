@@ -13,7 +13,6 @@
   <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
 
   <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10 5h4M11 18.5h2"/></symbol>
     <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4l2 2h7A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><path d="M3.5 9h17"/></symbol>
     <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.5 18.5h10a4 4 0 0 0 .4-8 6 6 0 0 0-11.5-1.3A4.7 4.7 0 0 0 7.5 18.5Z"/></symbol>
     <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1a1.8 1.8 0 1 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3.1 1.3v.2a1.8 1.8 0 1 1-3.6 0v-.2a1.8 1.8 0 0 0-3.1-1.3l-.1.1a1.8 1.8 0 1 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-1.3-3.1h-.2a1.8 1.8 0 1 1 0-3.6h.2a1.8 1.8 0 0 0 1.3-3.1l-.1-.1a1.8 1.8 0 1 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3.1-1.3v-.2a1.8 1.8 0 1 1 3.6 0v.2a1.8 1.8 0 0 0 3.1 1.3l.1-.1a1.8 1.8 0 1 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 1.3 3.1h.2a1.8 1.8 0 1 1 0 3.6h-.2a1.8 1.8 0 0 0-1.3 3.1Z"/></symbol>
@@ -97,6 +96,10 @@
         <button type="button" class="nav-item" data-page="kernels">
           <img class="mac-icon nav-icon" src="assets/icons/icon-kernels.png" alt="" width="22" height="22" decoding="async">
           <span>Kernels &amp; Root</span>
+        </button>
+        <button type="button" class="nav-item" data-page="mdm">
+          <img class="mac-icon nav-icon" src="assets/icons/icon-mdm.png" alt="" width="22" height="22" decoding="async">
+          <span>MDM &amp; Vendas</span>
         </button>
         <button type="button" class="nav-item" data-page="ai">
           <img class="mac-icon nav-icon" src="assets/icons/icon-ai.png" alt="" width="22" height="22" decoding="async">
@@ -831,6 +834,7 @@
 
                 <div class="btn-row">
                   <button type="button" class="button primary" data-action="ai-start">Iniciar IA</button>
+                  <button type="button" class="button secondary" data-action="ai-auto-install-runtime">Instalar Runtime (1 Clique)</button>
                   <button type="button" class="button danger-outline" data-action="ai-stop">Parar IA</button>
                 </div>
 
@@ -1005,8 +1009,7 @@
             <button type="button" class="seg-tab active" role="tab" aria-selected="true" data-subtab="geral">Atalhos &amp; Windows</button>
             <button type="button" class="seg-tab" role="tab" aria-selected="false" data-subtab="contas">Contas &amp; Perfil</button>
             <button type="button" class="seg-tab" role="tab" aria-selected="false" data-subtab="drivers">Drivers &amp; Base</button>
-            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-subtab="comunidade">Comunidade</button>
-            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-subtab="vendas">Vendas MDM (Beta)</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-subtab="comunidade">Guias Locais</button>
             <button type="button" class="seg-tab" role="tab" aria-selected="false" data-subtab="emulador">Celular Virtual</button>
             <button type="button" class="seg-tab" role="tab" aria-selected="false" data-subtab="mcp">Servidor MCP &amp; Terminal</button>
             <button type="button" class="seg-tab" role="tab" aria-selected="false" data-subtab="sobre">Atualizações &amp; Sobre</button>
@@ -1260,56 +1263,6 @@
             </div>
           </div> <!-- /subtab comunidade -->
 
-          <div class="subtab-panel" data-tab-group="system" data-subtab-panel="vendas">
-            <div class="two-col-grid">
-              <article class="card">
-                <header class="section-heading">
-                  <div>
-                    <h3>Gestão de Vendas Parceladas &amp; Bloqueio Real MDM (Beta)</h3>
-                    <p class="subtle-text">Usa API oficial Android Enterprise (Device Owner + LockTask Kiosk) integrada ao DroidDeck Android APK — funciona em Samsung, Motorola, Xiaomi e Android 8–15</p>
-                  </div>
-                  <span class="badge active-status">MDM Real · Beta</span>
-                </header>
-                <div class="mode-card-note" style="margin-top:0;margin-bottom:10px">
-                  <strong>Transparência &amp; Samsung Knox:</strong> o bloqueio <strong>Android Enterprise Device Owner</strong> aqui funciona de verdade em aparelhos novos/formatados sem conta Google, com ciência do comprador no contrato. Já o <em>Samsung Knox Guard / KME</em> exige conta corporativa aprovada diretamente no portal oficial da Samsung.
-                </div>
-                <div class="inline-actions" style="margin-bottom:10px">
-                  <button type="button" class="button secondary compact" data-action="finance-check-mdm">1. Verificar Prontidão MDM</button>
-                  <button type="button" class="button primary compact" data-action="finance-provision-mdm">2. Provisionar MDM Real (Device Owner)</button>
-                  <button type="button" class="button danger-outline compact" data-action="finance-lock-real">3. Bloquear (Kiosk Real)</button>
-                  <button type="button" class="button secondary compact" data-action="finance-unlock-real">4. Desbloquear</button>
-                  <button type="button" class="button ghost compact" data-action="finance-payoff-release">5. Quitar &amp; Liberar MDM</button>
-                </div>
-                <p class="subtle-text" id="finance-mdm-status-text" style="margin-bottom:10px">Conecte um Android via USB para verificar ou provisionar o gerenciamento oficial Android Enterprise.</p>
-
-                <label class="field-label" for="fin-customer">Nome do cliente / comprador</label>
-                <input id="fin-customer" type="text" placeholder="Ex.: Cliente Exemplo">
-                <div class="inline-input">
-                  <input id="fin-store" type="text" placeholder="Nome da loja / assistência">
-                  <input id="fin-contact" type="text" placeholder="Telefone de suporte da loja">
-                </div>
-                <div class="inline-input" style="margin-top:6px">
-                  <input id="fin-installments" type="number" min="1" max="60" value="10" aria-label="Total de parcelas">
-                  <input id="fin-due" type="text" placeholder="Próximo vencimento (ex.: 15/01/2027)">
-                  <button type="button" class="button primary compact" data-action="finance-save">Registrar Venda</button>
-                </div>
-              </article>
-
-              <article class="card">
-                <header class="section-heading">
-                  <div>
-                    <h3>Aparelhos Vendidos Parcelados</h3>
-                    <p class="subtle-text">Controle de parcelas, envio de lembrete transparente, bloqueio contratual real e quitação definitiva</p>
-                  </div>
-                  <button type="button" class="button ghost compact" data-action="finance-list">Atualizar</button>
-                </header>
-                <div class="driver-catalog-list" id="finance-devices-list" style="max-height:360px">
-                  <div class="empty-state">Nenhuma venda parcelada registrada ainda.</div>
-                </div>
-              </article>
-            </div>
-          </div> <!-- /subtab vendas -->
-
           <div class="subtab-panel" data-tab-group="system" data-subtab-panel="emulador">
           <article class="card">
             <header class="section-heading">
@@ -1421,8 +1374,70 @@
               <label class="checkbox-row" style="margin-top:12px"><input id="auto-check-updates" type="checkbox" checked><span>Verificar atualizações automaticamente ao abrir o app</span></label>
               <label class="field-label" for="update-feed-url">URL opcional de releases (GitHub API / manifesto HTTPS)</label>
               <div class="inline-input">
-                <input id="update-feed-url" type="url" placeholder="https://api.github.com/repos/usuario/droiddeck/releases/latest">
+                <input id="update-feed-url" type="url" placeholder="https://api.github.com/repos/rd777unlock/droiddeck/releases/latest">
                 <button type="button" class="button secondary compact" data-action="save-update-settings">Salvar</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== ABA DEDICADA: MDM & VENDAS ==================== -->
+        <section class="page-view" data-view="mdm" aria-label="MDM e Vendas Parceladas">
+          <header class="page-header">
+            <div>
+              <h2>MDM Empresarial &amp; Vendas Parceladas (Beta)</h2>
+              <p class="subtle-text">Provisionamento oficial Android Enterprise (Device Owner + Kiosk real) integrado ao DroidDeck Android APK</p>
+            </div>
+            <div class="inline-actions">
+              <button type="button" class="button secondary compact" data-action="finance-check-mdm">Verificar Prontidão MDM</button>
+              <button type="button" class="button ghost compact" data-action="finance-list">Atualizar Contratos</button>
+            </div>
+          </header>
+
+          <div class="two-col-grid">
+            <article class="card">
+              <header class="section-heading">
+                <div>
+                  <h3>Controle MDM Real (Android Enterprise)</h3>
+                  <p class="subtle-text">Funciona de verdade em Samsung, Motorola, Xiaomi, Pixel e Android 8–15 recém-formatados sem conta logada</p>
+                </div>
+                <span class="badge active-status">Device Owner Real</span>
+              </header>
+              <div class="mode-card-note" style="margin-top:0;margin-bottom:10px">
+                <strong>Transparência &amp; Samsung Knox:</strong> o bloqueio <strong>Android Enterprise Device Owner</strong> atua de forma real com ciência contratual do comprador e tela de suporte/emergência (190). Já o <em>Samsung Knox Guard / KME</em> exige conta corporativa aprovada diretamente no portal oficial da Samsung.
+              </div>
+              <div class="inline-actions" style="margin-bottom:10px">
+                <button type="button" class="button secondary compact" data-action="finance-check-mdm">1. Verificar Prontidão</button>
+                <button type="button" class="button primary compact" data-action="finance-provision-mdm">2. Provisionar MDM Real</button>
+                <button type="button" class="button danger-outline compact" data-action="finance-lock-real">3. Bloquear (Kiosk Real)</button>
+                <button type="button" class="button secondary compact" data-action="finance-unlock-real">4. Desbloquear</button>
+                <button type="button" class="button ghost compact" data-action="finance-payoff-release">5. Quitar &amp; Liberar MDM</button>
+              </div>
+              <p class="subtle-text" id="finance-mdm-status-text" style="margin-bottom:10px">Conecte um Android via USB para verificar ou provisionar o gerenciamento oficial Android Enterprise.</p>
+
+              <label class="field-label" for="fin-customer">Nome do cliente / comprador</label>
+              <input id="fin-customer" type="text" placeholder="Ex.: Cliente Exemplo">
+              <div class="inline-input">
+                <input id="fin-store" type="text" placeholder="Nome da loja / assistência">
+                <input id="fin-contact" type="text" placeholder="Telefone de suporte da loja">
+              </div>
+              <div class="inline-input" style="margin-top:6px">
+                <input id="fin-installments" type="number" min="1" max="60" value="10" aria-label="Total de parcelas">
+                <input id="fin-due" type="text" placeholder="Próximo vencimento (ex.: 15/01/2027)">
+                <button type="button" class="button primary compact" data-action="finance-save">Registrar Venda</button>
+              </div>
+            </article>
+
+            <article class="card">
+              <header class="section-heading">
+                <div>
+                  <h3>Aparelhos Vendidos Parcelados</h3>
+                  <p class="subtle-text">Controle de parcelas, aviso transparente, bloqueio contratual real e quitação definitiva</p>
+                </div>
+                <button type="button" class="button ghost compact" data-action="finance-list">Atualizar</button>
+              </header>
+              <div class="driver-catalog-list" id="finance-devices-list" style="max-height:420px">
+                <div class="empty-state">Nenhuma venda parcelada registrada ainda.</div>
               </div>
             </article>
           </div>

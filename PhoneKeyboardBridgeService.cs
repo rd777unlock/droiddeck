@@ -16,9 +16,11 @@ namespace DeviceHub;
 internal sealed class PhoneKeyboardBridgeService : IDisposable
 {
     private const int WH_KEYBOARD_LL = 13;
+    private const int WH_MOUSE_LL = 14;
+    private const int WM_LBUTTONDOWN = 0x0201;
+    private const int WM_RBUTTONDOWN = 0x0204;
     private const int WM_KEYDOWN = 0x0100;
     private const int WM_SYSKEYDOWN = 0x0104;
-    private const int WM_KEYUP = 0x0101;
     private const int VK_ESCAPE = 0x1B;
     private const int VK_BACK = 0x08;
     private const int VK_TAB = 0x09;
@@ -48,6 +50,18 @@ internal sealed class PhoneKeyboardBridgeService : IDisposable
     private const int VK_RWIN = 0x5C;
 
     private delegate IntPtr LowLevelKeyboardProc(int nCode, IntPtr wParam, IntPtr lParam);
+    private delegate IntPtr LowLevelMouseProc(int nCode, IntPtr wParam, IntPtr lParam);
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct MSLLHOOKSTRUCT
+    {
+        public int ptX;
+        public int ptY;
+        public uint mouseData;
+        public uint flags;
+        public uint time;
+        public IntPtr dwExtraInfo;
+    }
 
     [StructLayout(LayoutKind.Sequential)]
     private struct KBDLLHOOKSTRUCT
@@ -61,6 +75,9 @@ internal sealed class PhoneKeyboardBridgeService : IDisposable
 
     [DllImport("user32.dll", SetLastError = true)]
     private static extern IntPtr SetWindowsHookEx(int idHook, LowLevelKeyboardProc lpfn, IntPtr hMod, uint dwThreadId);
+
+    [DllImport("user32.dll", SetLastError = true)]
+    private static extern IntPtr SetWindowsHookEx(int idHook, LowLevelMouseProc lpfn, IntPtr hMod, uint dwThreadId);
 
     [DllImport("user32.dll", SetLastError = true)]
     private static extern bool UnhookWindowsHookEx(IntPtr hhk);
@@ -93,8 +110,10 @@ internal sealed class PhoneKeyboardBridgeService : IDisposable
     private readonly Func<string?> _getSerial;
     private readonly Func<string> _getDeviceLabel;
     private readonly Func<bool> _isScrcpyFocused;
+    private readonly Func<Point, bool> _isPointInMirror;
     private readonly Control _uiHost;
     private readonly LowLevelKeyboardProc _hookProc;
+    private readonly LowLevelMouseProc _mouseHookProc;
     private readonly System.Windows.Forms.Timer _imeTimer = new() { Interval = 2400 };
     private readonly Channel<PhoneKeyOp> _queue = Channel.CreateBounded<PhoneKeyOp>(
         new BoundedChannelOptions(256)
@@ -106,6 +125,7 @@ internal sealed class PhoneKeyboardBridgeService : IDisposable
     private readonly KeyboardOverlayPill _overlay;
 
     private IntPtr _hookId = IntPtr.Zero;
+    private IntPtr _mouseHookId = IntPtr.Zero;
     private bool _autoEnabled = true;
     private bool _manualCapture;
     private bool _imeCapture;
@@ -115,6 +135,8 @@ internal sealed class PhoneKeyboardBridgeService : IDisposable
 
     public event Action<bool, string>? StateChanged;
     public event Action<string>? LogMessage;
+    public event Action? ClickedInsideMirror;
+    public event Action? ClickedOutsideMirror;
 
     public bool AutoEnabled => _autoEnabled;
     public bool IsCapturing => (_manualCapture || _imeCapture) && !string.IsNullOrWhiteSpace(_getSerial()) && !_isScrcpyFocused();
@@ -127,14 +149,17 @@ internal sealed class PhoneKeyboardBridgeService : IDisposable
         Func<AdbService?> getAdb,
         Func<string?> getSerial,
         Func<string> getDeviceLabel,
-        Func<bool> isScrcpyFocused)
+        Func<bool> isScrcpyFocused,
+        Func<Point, bool>? isPointInMirror = null)
     {
         _uiHost = uiHost;
         _getAdb = getAdb;
         _getSerial = getSerial;
         _getDeviceLabel = getDeviceLabel;
         _isScrcpyFocused = isScrcpyFocused;
+        _isPointInMirror = isPointInMirror ?? (_ => false);
         _hookProc = HookCallback;
+        _mouseHookProc = MouseHookCallback;
 
         _overlay = new KeyboardOverlayPill();
         _overlay.ReleaseRequested += () => ReleaseCapture(dismissUntilImeCloses: true);
@@ -204,11 +229,55 @@ internal sealed class PhoneKeyboardBridgeService : IDisposable
             using var curModule = curProcess.MainModule;
             var modHandle = curModule is not null ? GetModuleHandle(curModule.ModuleName) : IntPtr.Zero;
             _hookId = SetWindowsHookEx(WH_KEYBOARD_LL, _hookProc, modHandle, 0);
+            _mouseHookId = SetWindowsHookEx(WH_MOUSE_LL, _mouseHookProc, modHandle, 0);
         }
         catch (Exception ex)
         {
             LogMessage?.Invoke("Aviso no hook de teclado: " + ex.Message);
         }
+    }
+
+    private IntPtr MouseHookCallback(int nCode, IntPtr wParam, IntPtr lParam)
+    {
+        try
+        {
+            if (nCode >= 0 && (wParam == (IntPtr)WM_LBUTTONDOWN || wParam == (IntPtr)WM_RBUTTONDOWN))
+            {
+                var info = Marshal.PtrToStructure<MSLLHOOKSTRUCT>(lParam);
+                var pt = new Point(info.ptX, info.ptY);
+                if (_isPointInMirror(pt))
+                {
+                    // Clicou na tela do Android -> scrcpy assume teclado nativamente sem duplicar captura ADB
+                    _manualCapture = false;
+                    _imeCapture = false;
+                    _dismissedUntilImeClose = true;
+                    BeginUi(() =>
+                    {
+                        UpdateOverlayAndNotify();
+                        ClickedInsideMirror?.Invoke();
+                    });
+                }
+                else
+                {
+                    // Clicou em qualquer lugar do PC -> devolve teclado IMEDIATAMENTE para o PC
+                    var needRelease = _manualCapture || _imeCapture || _isScrcpyFocused();
+                    _manualCapture = false;
+                    _imeCapture = false;
+                    _dismissedUntilImeClose = true;
+                    while (_queue.Reader.TryRead(out _)) { }
+                    if (needRelease)
+                    {
+                        BeginUi(() =>
+                        {
+                            UpdateOverlayAndNotify();
+                            ClickedOutsideMirror?.Invoke();
+                        });
+                    }
+                }
+            }
+        }
+        catch { }
+        return CallNextHookEx(_mouseHookId, nCode, wParam, lParam);
     }
 
     private async Task PollPhoneImeAsync()
@@ -565,6 +634,11 @@ internal sealed class PhoneKeyboardBridgeService : IDisposable
         {
             try { UnhookWindowsHookEx(_hookId); } catch { }
             _hookId = IntPtr.Zero;
+        }
+        if (_mouseHookId != IntPtr.Zero)
+        {
+            try { UnhookWindowsHookEx(_mouseHookId); } catch { }
+            _mouseHookId = IntPtr.Zero;
         }
         try { _overlay.Dispose(); } catch { }
     }

@@ -53,7 +53,7 @@ internal sealed class DeviceAiService : IDisposable
 
     public DeviceAiService()
     {
-        _http.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("DroidDeck", "2.0"));
+        _http.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("DroidDeck", "2.9.0"));
     }
 
     public async Task<DeviceAiStatus> GetStatusAsync(AdbService adb, string serial, int localPort, int devicePort, CancellationToken ct = default)
@@ -167,6 +167,124 @@ internal sealed class DeviceAiService : IDisposable
         if (!res.Success) throw new InvalidOperationException("Não consegui remover o modelo do aparelho.");
     }
 
+    public async Task InstallOfficialAndroidRuntimeAsync(
+        AdbService adb,
+        string serial,
+        Action<string, int?> reportProgress,
+        CancellationToken ct = default)
+    {
+        reportProgress("Consultando release oficial ARM64 do llama.cpp…", 5);
+        using var relReq = new HttpRequestMessage(HttpMethod.Get, "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=10");
+        relReq.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github+json"));
+        using var relResp = await _http.SendAsync(relReq, ct);
+        relResp.EnsureSuccessStatusCode();
+
+        string? assetName = null;
+        string? assetUrl = null;
+        using (var doc = JsonDocument.Parse(await relResp.Content.ReadAsStringAsync(ct)))
+        {
+            foreach (var rel in doc.RootElement.EnumerateArray())
+            {
+                if (!rel.TryGetProperty("assets", out var assets) || assets.ValueKind != JsonValueKind.Array) continue;
+                foreach (var a in assets.EnumerateArray())
+                {
+                    var name = a.TryGetProperty("name", out var n) ? n.GetString() ?? "" : "";
+                    if (name.StartsWith("llama-", StringComparison.OrdinalIgnoreCase) &&
+                        name.EndsWith("-bin-android-arm64.tar.gz", StringComparison.OrdinalIgnoreCase))
+                    {
+                        assetName = name;
+                        assetUrl = a.TryGetProperty("browser_download_url", out var u) ? u.GetString() : null;
+                        break;
+                    }
+                }
+                if (!string.IsNullOrWhiteSpace(assetUrl)) break;
+            }
+        }
+
+        if (string.IsNullOrWhiteSpace(assetName) || string.IsNullOrWhiteSpace(assetUrl))
+            throw new InvalidOperationException("Não foi possível localizar o pacote oficial Android ARM64 do llama.cpp nas releases do GitHub.");
+
+        var cacheDir = Path.Combine(SettingsStore.AppDataFolder, "runtime-cache");
+        Directory.CreateDirectory(cacheDir);
+        var localTar = Path.Combine(cacheDir, assetName);
+        var tempTar = localTar + ".part";
+
+        if (!File.Exists(localTar))
+        {
+            reportProgress($"Baixando runtime oficial {assetName}…", 12);
+            using var resp = await _http.GetAsync(assetUrl, HttpCompletionOption.ResponseHeadersRead, ct);
+            resp.EnsureSuccessStatusCode();
+            var total = resp.Content.Headers.ContentLength ?? -1L;
+
+            await using (var remote = await resp.Content.ReadAsStreamAsync(ct))
+            await using (var fs = new FileStream(tempTar, FileMode.Create, FileAccess.Write, FileShare.None, 1024 * 256, true))
+            {
+                var buf = new byte[1024 * 128];
+                long read = 0;
+                var last = DateTime.UtcNow;
+                int n;
+                while ((n = await remote.ReadAsync(buf, ct)) > 0)
+                {
+                    await fs.WriteAsync(buf.AsMemory(0, n), ct);
+                    read += n;
+                    if (DateTime.UtcNow - last > TimeSpan.FromMilliseconds(350))
+                    {
+                        last = DateTime.UtcNow;
+                        var pct = total > 0 ? (int)Math.Clamp(12 + (read * 60L / total), 12, 72) : 40;
+                        reportProgress($"Baixando runtime llama-server: {BackupService.FormatBytes(read)}" + (total > 0 ? $" / {BackupService.FormatBytes(total)}" : ""), pct);
+                    }
+                }
+            }
+            File.Move(tempTar, localTar, true);
+        }
+
+        var extractDir = Path.Combine(cacheDir, "android-arm64-extracted");
+        if (Directory.Exists(extractDir)) Directory.Delete(extractDir, true);
+        Directory.CreateDirectory(extractDir);
+
+        reportProgress("Extraindo binário llama-server ARM64…", 76);
+        using var tarProc = Process.Start(new ProcessStartInfo("tar.exe")
+        {
+            ArgumentList = { "-xzf", localTar, "-C", extractDir },
+            UseShellExecute = false,
+            CreateNoWindow = true,
+            RedirectStandardError = true
+        }) ?? throw new InvalidOperationException("Não foi possível iniciar tar.exe para extrair o runtime.");
+        await tarProc.WaitForExitAsync(ct);
+        if (tarProc.ExitCode != 0)
+            throw new InvalidOperationException("Falha ao extrair o runtime ARM64: " + await tarProc.StandardError.ReadToEndAsync(ct));
+
+        // Envia apenas llama-server e as bibliotecas .so necessarias (economiza espaco no aparelho)
+        var needed = Directory.EnumerateFiles(extractDir, "*", SearchOption.AllDirectories)
+            .Where(f =>
+            {
+                var name = Path.GetFileName(f);
+                if (name.Equals("llama-server", StringComparison.OrdinalIgnoreCase)) return true;
+                if (!name.EndsWith(".so", StringComparison.OrdinalIgnoreCase) && !name.Contains(".so.", StringComparison.OrdinalIgnoreCase)) return false;
+                return name.StartsWith("libggml", StringComparison.OrdinalIgnoreCase)
+                    || name.Equals("libllama.so", StringComparison.OrdinalIgnoreCase)
+                    || name.Equals("libllama-common.so", StringComparison.OrdinalIgnoreCase)
+                    || name.Equals("libllama-server-impl.so", StringComparison.OrdinalIgnoreCase)
+                    || name.Equals("libmtmd.so", StringComparison.OrdinalIgnoreCase);
+            })
+            .ToArray();
+
+        if (needed.Length == 0)
+            throw new InvalidOperationException("Binário llama-server não encontrado dentro do pacote extraído.");
+
+        await adb.ShellAsync(serial, $"mkdir -p {RemoteRuntimeDir}", TimeSpan.FromSeconds(15), ct);
+        for (var i = 0; i < needed.Length; i++)
+        {
+            var f = needed[i];
+            var pct = 78 + ((i + 1) * 20 / needed.Length);
+            reportProgress($"Instalando runtime no Android ({i + 1}/{needed.Length}): {Path.GetFileName(f)}…", pct);
+            var push = await adb.RunForDeviceAsync(serial, new[] { "push", f, $"{RemoteRuntimeDir}/{Path.GetFileName(f)}" }, TimeSpan.FromMinutes(3), ct);
+            if (!push.Success) throw new InvalidOperationException($"Falha ao enviar {Path.GetFileName(f)}: {push.Combined}");
+        }
+        await adb.ShellAsync(serial, $"chmod +x {RemoteRuntimeBinary} {RemoteRuntimeDir}/*.so* 2>/dev/null; true", TimeSpan.FromSeconds(15), ct);
+        reportProgress("Runtime oficial llama-server ARM64 instalado e pronto no Android!", 100);
+    }
+
     public async Task InstallRuntimeFilesAsync(AdbService adb, string serial, IReadOnlyList<string> localFiles, Action<string> report, CancellationToken ct = default)
     {
         await adb.ShellAsync(serial, $"mkdir -p {RemoteRuntimeDir}", TimeSpan.FromSeconds(15), ct);
@@ -214,9 +332,15 @@ internal sealed class DeviceAiService : IDisposable
 
         var runtime = await DetectRuntimeAsync(adb, serial, ct);
         if (string.IsNullOrEmpty(runtime))
+        {
+            report("Runtime llama-server não encontrado no Android — baixando e instalando versão oficial ARM64 automaticamente…");
+            await InstallOfficialAndroidRuntimeAsync(adb, serial, (msg, _) => report(msg), ct);
+            runtime = await DetectRuntimeAsync(adb, serial, ct);
+        }
+        if (string.IsNullOrEmpty(runtime))
             throw new FileNotFoundException(
-                "Runtime llama-server (ARM64) não encontrado no Android. " +
-                "Instale o binário ARM64 em 'Importar runtime llama-server' ou inicie llama-server / Ollama no Termux e clique em 'Conectar à porta'.");
+                "Não foi possível instalar o runtime llama-server (ARM64) automaticamente. " +
+                "Verifique a conexão USB/Internet ou use 'Importar llama-server' no Modo Pro.");
 
         if (string.IsNullOrWhiteSpace(modelFileName))
             throw new InvalidOperationException("Selecione ou baixe um modelo .gguf no aparelho antes de iniciar a IA.");
@@ -247,8 +371,8 @@ internal sealed class DeviceAiService : IDisposable
         _serverProcess.BeginErrorReadLine();
         _activeModel = modelFileName;
 
-        // Wait up to 45s for llama-server to load GGUF weights into Android RAM
-        for (var i = 0; i < 90; i++)
+        // Wait up to 75s for llama-server to load GGUF weights (including 3B models) into Android RAM
+        for (var i = 0; i < 150; i++)
         {
             ct.ThrowIfCancellationRequested();
             if (_serverProcess.HasExited)

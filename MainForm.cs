@@ -116,7 +116,10 @@ internal sealed class MainForm : Form
             () => _adb,
             () => _activeSerial,
             () => _telemetry?.DisplayName ?? "Android",
-            () => _scrcpyHost.IsKeyboardFocused);
+            () => _scrcpyHost.IsKeyboardFocused,
+            pt => _scrcpyHost.ContainsScreenPoint(pt));
+        _keyboardBridge.ClickedInsideMirror += () => _scrcpyHost.FocusEmbeddedKeyboard(force: true);
+        _keyboardBridge.ClickedOutsideMirror += () => _scrcpyHost.ReleaseEmbeddedKeyboard();
         _keyboardBridge.SetAutoEnabled(_settings.AutoPhoneKeyboard);
         _keyboardBridge.LogMessage += Log;
         _keyboardBridge.StateChanged += (_, _) => SendStatusToUi();
@@ -695,6 +698,7 @@ internal sealed class MainForm : Form
                 case "ai-import-model": await ImportLocalAiModelAsync(); break;
                 case "ai-delete-model": await DeleteAiModelAsync(WebString(msg, "fileName")); break;
                 case "ai-import-runtime": await ImportAiRuntimeAsync(); break;
+                case "ai-auto-install-runtime": await AutoInstallAiRuntimeAsync(); break;
                 case "ai-start": await StartAiServerAsync(msg); break;
                 case "ai-connect-bridge": await ConnectAiBridgeAsync(msg); break;
                 case "ai-stop":
@@ -1204,6 +1208,23 @@ internal sealed class MainForm : Form
         Log($"Modelo {fileName} removido do aparelho.");
         PostUi(new { type = "toast", message = $"Modelo {fileName} removido." });
         await SendAiStatusToUiAsync();
+    }
+
+    private async Task AutoInstallAiRuntimeAsync()
+    {
+        if (!TryGetDevice(out var serial)) return;
+        var ct = ReplaceCts(ref _aiDownloadCts).Token;
+
+        await RunBusyAsync("Instalando runtime oficial llama-server (ARM64)", async () =>
+        {
+            await _ai.InstallOfficialAndroidRuntimeAsync(_adb!, serial, (msg, pct) =>
+            {
+                PostUi(new { type = "ai-download-progress", active = true, message = msg, percent = pct });
+            }, ct);
+            PostUi(new { type = "ai-download-progress", active = false, message = "Runtime llama-server ARM64 instalado!", percent = 100 });
+            PostUi(new { type = "toast", message = "Runtime oficial llama-server instalado no Android!" });
+            await SendAiStatusToUiAsync();
+        });
     }
 
     private async Task ImportAiRuntimeAsync()
@@ -1781,13 +1802,15 @@ internal sealed class MainForm : Form
     }
 
     // === UI SYNC HELPERS ===
-    private void PostUi(object message)
+    private void PostUi(object message) => PostUiJson(JsonSerializer.Serialize(message));
+
+    private void PostUiJson(string json)
     {
         if (IsDisposed || _webView.IsDisposed) return;
-        if (InvokeRequired) { try { BeginInvoke(() => PostUi(message)); } catch { } return; }
+        if (InvokeRequired) { try { BeginInvoke(() => PostUiJson(json)); } catch { } return; }
         try
         {
-            if (_webView.CoreWebView2 is { } core) core.PostWebMessageAsJson(JsonSerializer.Serialize(message));
+            if (_webView.CoreWebView2 is { } core) core.PostWebMessageAsJson(json);
         }
         catch { }
     }
@@ -1902,7 +1925,7 @@ internal sealed class MainForm : Form
         var json = JsonSerializer.Serialize(payload);
         if (!force && json == _lastStatusJson) return;
         _lastStatusJson = json;
-        PostUi(payload);
+        PostUiJson(json);
     }
 
     private void SendSettingsToUi()
@@ -3653,7 +3676,7 @@ internal sealed class MainForm : Form
             var serialized = JsonSerializer.Serialize(payload);
             if (!force && serialized == _lastPortsJson) return;
             _lastPortsJson = serialized;
-            PostUi(payload);
+            PostUiJson(serialized);
         }
         catch { }
     }

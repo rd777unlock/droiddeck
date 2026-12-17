@@ -39,7 +39,6 @@ internal sealed class EmbeddedScrcpyHost : Panel, IMessageFilter
     private const uint SWP_FRAMECHANGED = 0x0020;
     private const int WM_LBUTTONDOWN = 0x0201;
     private const int WM_RBUTTONDOWN = 0x0204;
-    private const int WM_MOUSEMOVE = 0x0200;
 
     private delegate bool EnumWindowsProc(IntPtr hWnd, IntPtr lParam);
 
@@ -93,7 +92,6 @@ internal sealed class EmbeddedScrcpyHost : Panel, IMessageFilter
     private static readonly Color StatusLive = Color.FromArgb(22, 163, 74);
     private static readonly Color StatusRecord = Color.FromArgb(220, 38, 38);
     private static readonly Color StatusIdle = Color.FromArgb(161, 161, 170);
-    private static readonly Color AccentBlue = Color.FromArgb(0, 113, 227);
 
     private readonly Panel _stageWrapper;
     private readonly Panel _viewport;
@@ -112,8 +110,6 @@ internal sealed class EmbeddedScrcpyHost : Panel, IMessageFilter
     private uint _attachedScrcpyThreadId;
     private uint _attachedUiThreadId;
     private bool _keyboardFocused;
-    private bool _autoFocusOnHover = true;
-    private string? _activeSerial;
     private bool _isRecording;
     private string? _recordingFile;
 
@@ -129,13 +125,6 @@ internal sealed class EmbeddedScrcpyHost : Panel, IMessageFilter
     public bool IsRecording => _isRecording;
     public bool IsKeyboardFocused => _keyboardFocused && _embeddedHwnd != IntPtr.Zero && IsWindow(_embeddedHwnd);
     public Control RecordButton => _recordBtn;
-
-    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-    public bool AutoFocusOnHover
-    {
-        get => _autoFocusOnHover;
-        set => _autoFocusOnHover = value;
-    }
 
     public EmbeddedScrcpyHost()
     {
@@ -251,7 +240,6 @@ internal sealed class EmbeddedScrcpyHost : Panel, IMessageFilter
         };
         _viewport.Controls.Add(_placeholder);
         _viewport.Resize += (_, _) => ResizeEmbeddedWindow();
-        _viewport.MouseEnter += (_, _) => { if (_autoFocusOnHover) FocusEmbeddedKeyboard(force: false); };
         _viewport.MouseDown += (_, _) => FocusEmbeddedKeyboard(force: true);
         bezelHost.Controls.Add(_viewport);
         _stageWrapper.Controls.Add(bezelHost);
@@ -293,18 +281,41 @@ internal sealed class EmbeddedScrcpyHost : Panel, IMessageFilter
         Application.AddMessageFilter(this);
     }
 
+    public bool ContainsScreenPoint(Point screenPt)
+    {
+        if (!Visible || _embeddedHwnd == IntPtr.Zero || !IsWindow(_embeddedHwnd) || !_viewport.IsHandleCreated)
+            return false;
+        try
+        {
+            var rect = _viewport.RectangleToScreen(_viewport.ClientRectangle);
+            return rect.Contains(screenPt);
+        }
+        catch { return false; }
+    }
+
+    public void ReleaseEmbeddedKeyboard()
+    {
+        try
+        {
+            DetachThreadInput();
+            UpdateKeyboardFocusVisual(false);
+        }
+        catch { }
+    }
+
     public bool PreFilterMessage(ref Message m)
     {
         if (!Visible || _embeddedHwnd == IntPtr.Zero || !IsWindow(_embeddedHwnd)) return false;
-        if (m.Msg == WM_LBUTTONDOWN || m.Msg == WM_RBUTTONDOWN || (_autoFocusOnHover && m.Msg == WM_MOUSEMOVE))
+        if (m.Msg == WM_LBUTTONDOWN || m.Msg == WM_RBUTTONDOWN)
         {
             var pt = Cursor.Position;
-            var screenRect = _viewport.RectangleToScreen(_viewport.ClientRectangle);
-            if (screenRect.Contains(pt))
+            if (ContainsScreenPoint(pt))
             {
-                var topForm = FindForm();
-                if (topForm is not null && GetForegroundWindow() == topForm.Handle)
-                    FocusEmbeddedKeyboard(force: m.Msg != WM_MOUSEMOVE);
+                FocusEmbeddedKeyboard(force: true);
+            }
+            else if (_keyboardFocused)
+            {
+                ReleaseEmbeddedKeyboard();
             }
         }
         return false;
@@ -338,11 +349,10 @@ internal sealed class EmbeddedScrcpyHost : Panel, IMessageFilter
         {
             var topForm = FindForm();
             var isFg = topForm is not null && GetForegroundWindow() == topForm.Handle;
-            if (isFg && _autoFocusOnHover)
+            if (!isFg && _keyboardFocused)
             {
-                var screenRect = _viewport.RectangleToScreen(_viewport.ClientRectangle);
-                if (screenRect.Contains(Cursor.Position) && GetFocus() != _embeddedHwnd)
-                    FocusEmbeddedKeyboard(force: false);
+                ReleaseEmbeddedKeyboard();
+                return;
             }
             var focused = isFg && GetFocus() == _embeddedHwnd;
             UpdateKeyboardFocusVisual(focused);
@@ -356,8 +366,8 @@ internal sealed class EmbeddedScrcpyHost : Panel, IMessageFilter
         _keyboardFocused = focused;
         _keyboardBtn.ActiveAccent = focused;
         _toolTip.SetToolTip(_keyboardBtn, focused
-            ? "Teclado do PC ativo no celular (digite normalmente)"
-            : "Clique ou mova o mouse para a tela para digitar com o teclado do PC");
+            ? "Teclado direcionado ao Android — clique em qualquer lugar do PC para voltar"
+            : "Clique na tela do Android para digitar nele; clique no PC para voltar ao PC");
         if (IsRunning && !_isRecording)
             _subtitleLabel.Text = focused ? "Teclado do PC ativo" : "Ao vivo · scrcpy";
         KeyboardFocusChanged?.Invoke(focused);
@@ -508,7 +518,6 @@ internal sealed class EmbeddedScrcpyHost : Panel, IMessageFilter
             throw new FileNotFoundException("scrcpy.exe não encontrado. Instale o pacote oficial Genymobile.scrcpy (WinGet) ou coloque scrcpy.exe ao lado do app.");
 
         Stop();
-        _activeSerial = serial;
         _isRecording = !string.IsNullOrWhiteSpace(recordPath);
         _recordingFile = recordPath;
         var title = string.IsNullOrWhiteSpace(deviceLabel) ? "Tela do aparelho" : deviceLabel;

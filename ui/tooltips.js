@@ -30,6 +30,10 @@
       title: 'Kernels, Bootloader e Root Oficial',
       desc: 'Diagnostica kernel/GKI/slots A-B, desbloqueia bootloader oficialmente com autorização do dono e grava imagens de boot/init_boot.'
     },
+    mdm: {
+      title: 'MDM Empresarial & Vendas Parceladas',
+      desc: 'Aba dedicada para gerenciar aparelhos vendidos parcelados usando Android Enterprise Device Owner real, bloqueio Kiosk transparente e quitação definitiva.'
+    },
     ai: {
       title: 'IA Local no Celular',
       desc: 'Baixa e executa modelos de inteligência artificial (GGUF) diretamente no hardware do smartphone, sem depender da internet.'
@@ -148,7 +152,8 @@
 
     // IA Local
     'ai-refresh': { title: 'Atualizar Status da IA', desc: 'Verifica se o motor llama-server está instalado no celular e quais modelos .gguf existem lá.' },
-    'ai-import-runtime': { title: 'Instalar Runtime llama-server', desc: 'Envia os binários ARM64 do motor de IA local para o celular.' },
+    'ai-auto-install-runtime': { title: 'Instalar Runtime Oficial (1 Clique)', desc: 'Baixa automaticamente a versão oficial ARM64 do llama-server (ggml-org/llama.cpp) e instala no Android via ADB.' },
+    'ai-import-runtime': { title: 'Importar Runtime llama-server Manual', desc: 'Envia arquivos binários ARM64 locais do motor de IA para o celular.' },
     'ai-import-model': { title: 'Importar Modelo .gguf Local', desc: 'Envia um arquivo de modelo de IA (.gguf) do seu computador para o celular.' },
     'ai-download-custom': { title: 'Baixar Modelo por Link HTTPS', desc: 'Baixa um modelo .gguf de uma URL HTTPS e envia direto para o aparelho.' },
     'ai-cancel-download': { title: 'Cancelar Download do Modelo', desc: 'Interrompe o download de IA em andamento.' },
