@@ -66,7 +66,7 @@ internal sealed class HubSettings
     public bool GuidedCoachEnabled { get; set; } = true;
     public bool LitePerformanceMode { get; set; } = false;
     public bool AutoCheckUpdates { get; set; } = true;
-    public string UpdateFeedUrl { get; set; } = "";
+    public string UpdateFeedUrl { get; set; } = "https://api.github.com/repos/rd777unlock/droiddeck/releases/latest";
     public string SkippedUpdateVersion { get; set; } = "";
     public string DefaultDnsPreset { get; set; } = "auto";
 

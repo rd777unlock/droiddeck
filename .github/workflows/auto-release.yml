@@ -1,0 +1,119 @@
+name: Auto-Release DroidDeck (CI/CD)
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'docs/**'
+      - '*.md'
+      - 'LICENSE'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  detect-and-audit:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ler versão atual de UpdateService.cs
+        id: ver
+        shell: bash
+        run: |
+          VER=$(grep -oP 'CurrentVersion\s*=\s*"\K[^"]+' UpdateService.cs | head -n 1)
+          echo "Versão detectada: $VER"
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+
+      - name: Auditoria automática de segredos e privacidade
+        shell: bash
+        run: |
+          if grep -RIinE 'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|BEGIN (RSA |EC )?PRIVATE KEY' --exclude-dir=.git --exclude='*.jpg' --exclude='*.png' --exclude='*.ico' --exclude='auto-release.yml' .; then
+            echo "ERRO: credencial ou chave privada detectada no repositório!"
+            exit 1
+          fi
+          echo "Auditoria de segredos aprovada (0 vazamentos)."
+
+  build-windows:
+    needs: detect-and-audit
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Compilar DroidDeck Windows x64 + MCP
+        shell: pwsh
+        run: |
+          dotnet publish DeviceHub.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o publish-win
+          dotnet publish mcp/DroidDeck.Mcp.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -o publish-mcp-win
+          New-Item -ItemType Directory -Force -Path dist-win | Out-Null
+          Copy-Item publish-win/DeviceHub.exe dist-win/DroidDeck.exe
+          Copy-Item publish-mcp-win/DroidDeck.Mcp.exe dist-win/DroidDeck.Mcp.exe
+          Compress-Archive -Path dist-win/* -DestinationPath "DroidDeck-Windows-${{ needs.detect-and-audit.outputs.version }}-Portable-x64.zip" -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-portable
+          path: DroidDeck-Windows-*-Portable-x64.zip
+
+  build-linux:
+    needs: detect-and-audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Compilar DroidDeck Linux x64 + MCP
+        shell: bash
+        run: |
+          VER="${{ needs.detect-and-audit.outputs.version }}"
+          dotnet publish linux/DroidDeck.Linux.csproj -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -o publish-linux
+          dotnet publish mcp/DroidDeck.Mcp.csproj -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -o publish-mcp-linux
+          mkdir -p linux-stage
+          cp publish-linux/droiddeck linux-stage/droiddeck
+          cp publish-mcp-linux/DroidDeck.Mcp linux-stage/DroidDeck.Mcp
+          sed 's/\r$//' linux/install-linux.sh > linux-stage/install-linux.sh
+          chmod +x linux-stage/droiddeck linux-stage/DroidDeck.Mcp linux-stage/install-linux.sh
+          tar -czf "DroidDeck-Linux-${VER}-x64.tar.gz" -C linux-stage .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-bundle
+          path: DroidDeck-Linux-*-x64.tar.gz
+
+  publish-release:
+    needs: [detect-and-audit, build-windows, build-linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-artifacts
+          merge-multiple: true
+
+      - name: Publicar ou atualizar Release no GitHub automaticamente
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VER: ${{ needs.detect-and-audit.outputs.version }}
+        shell: bash
+        run: |
+          TAG="v${VER}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" release-artifacts/* --clobber
+          else
+            gh release create "$TAG" release-artifacts/* \
+              --title "DroidDeck ${VER}" \
+              --notes "Atualização automática DroidDeck ${VER} compilada e publicada via GitHub Actions." \
+              --latest
+          fi

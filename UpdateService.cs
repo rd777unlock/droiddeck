@@ -25,6 +25,7 @@ internal sealed record UpdateCheckResult(
 internal sealed class UpdateService : IDisposable
 {
     public const string CurrentVersion = "2.9.0";
+    public const string DefaultReleaseFeedUrl = "https://api.github.com/repos/rd777unlock/droiddeck/releases/latest";
     private readonly HttpClient _http;
     public string UpdatesDirectory { get; }
 
@@ -77,8 +78,10 @@ internal sealed class UpdateService : IDisposable
                 Error: "");
         }
 
-        // 2) Check optional GitHub Releases API or JSON manifest URL
+        // 2) Check GitHub Releases API (usa o repositorio oficial rd777unlock/droiddeck por padrao)
         var url = (remoteFeedUrl ?? "").Trim();
+        if (string.IsNullOrWhiteSpace(url))
+            url = DefaultReleaseFeedUrl;
         if (!string.IsNullOrWhiteSpace(url) && Uri.TryCreate(url, UriKind.Absolute, out var uri) && uri.Scheme == Uri.UriSchemeHttps)
         {
             try
