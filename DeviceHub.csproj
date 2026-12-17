@@ -1,0 +1,34 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <Product>DroidDeck</Product>
+    <AssemblyTitle>DroidDeck — Android &amp; iPhone Studio</AssemblyTitle>
+    <FileDescription>DroidDeck — Android &amp; iPhone Control, Embedded Scrcpy, Kernels &amp; On-Device AI</FileDescription>
+    <Version>2.9.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="mcp\**;linux\**;android\**;ios\**" />
+    <Content Remove="mcp\**;linux\**;android\**;ios\**" />
+    <None Remove="mcp\**;linux\**;android\**;ios\**" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
+    <Content Include="ui\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="ui\**\*">
+      <LogicalName>DeviceHub.ui.%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="app.ico" LogicalName="DeviceHub.app.ico" />
+  </ItemGroup>
+
+  <Target Name="RemoveUnusedWebView2WpfReference" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Reference.Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
+
+</Project>

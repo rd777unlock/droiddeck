@@ -1,0 +1,40 @@
+name: Build DroidDeck iOS Beta
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ios/DroidDeckIOS/**'
+
+jobs:
+  build-ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode Project
+        working-directory: ios/DroidDeckIOS
+        run: xcodegen generate
+      - name: Build Unsigned Archive
+        working-directory: ios/DroidDeckIOS
+        run: |
+          set -euo pipefail
+          xcodebuild -project DroidDeckIOS.xcodeproj \
+            -scheme DroidDeckIOS \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+          rm -rf Payload DroidDeck-iOS-Beta-2.8.0-unsigned.ipa
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/DroidDeckIOS.app Payload/
+          test -d Payload/DroidDeckIOS.app
+          zip -r DroidDeck-iOS-Beta-2.8.0-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DroidDeck-iOS-Beta-2.8.0
+          path: ios/DroidDeckIOS/DroidDeck-iOS-Beta-2.8.0-unsigned.ipa

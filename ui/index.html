@@ -1,0 +1,1810 @@
+<!doctype html>
+<html lang="pt-BR" data-mode="basic">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Dispositivo | DroidDeck</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Pular para o conteúdo principal</a>
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10 5h4M11 18.5h2"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4l2 2h7A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><path d="M3.5 9h17"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.5 18.5h10a4 4 0 0 0 .4-8 6 6 0 0 0-11.5-1.3A4.7 4.7 0 0 0 7.5 18.5Z"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1a1.8 1.8 0 1 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3.1 1.3v.2a1.8 1.8 0 1 1-3.6 0v-.2a1.8 1.8 0 0 0-3.1-1.3l-.1.1a1.8 1.8 0 1 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-1.3-3.1h-.2a1.8 1.8 0 1 1 0-3.6h.2a1.8 1.8 0 0 0 1.3-3.1l-.1-.1a1.8 1.8 0 1 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3.1-1.3v-.2a1.8 1.8 0 1 1 3.6 0v.2a1.8 1.8 0 0 0 3.1 1.3l.1-.1a1.8 1.8 0 1 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 1.3 3.1h.2a1.8 1.8 0 1 1 0 3.6h-.2a1.8 1.8 0 0 0-1.3 3.1Z"/></symbol>
+    <symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+    <symbol id="i-usb" viewBox="0 0 24 24"><path d="M12 3v16m0-16 3 3m-3-3L9 6m3 13-3-3m3 3 3-3M12 10H7V7m5 8h5v-3"/><circle cx="7" cy="6" r="1.5"/><rect x="15.5" y="9.5" width="3" height="3" rx=".5"/><circle cx="12" cy="20" r="1.5"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a14.5 14.5 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24"><rect x="3" y="7" width="17" height="10" rx="2"/><path d="M22 10v4M6 10h10v4H6z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 2M4 16l2 2a7 7 0 0 0 12.5-3"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12m-4-4 4 4 4-4M4 16v4h16v-4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="9"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3 2.8 19h18.4L12 3Z"/><path d="M12 9v4m0 3h.01"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v10m5-7a8 8 0 1 1-10 0"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.8.8c0 1.7-2.3 2.1-2.3 3.4M12 17.2h.01"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-popout" viewBox="0 0 24 24"><path d="M14 4h6v6M10 14 20 4"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-record" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></symbol>
+    <symbol id="i-recents" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5"/></symbol>
+    <symbol id="i-voldown" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5a4 4 0 0 1 0 5"/></symbol>
+    <symbol id="i-volup" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18.5 7a7.5 7.5 0 0 1 0 10"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M7.5 14.5h9"/></symbol>
+    <symbol id="i-bluetooth" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11L12 22V2l5.5 4.5-11 11"/></symbol>
+  </svg>
+
+  <button type="button" class="nav-backdrop" id="nav-backdrop" aria-label="Fechar menu lateral" hidden></button>
+
+  <div class="app-shell">
+    <!-- ==================== BARRA LATERAL (ESTILO MACOS + 3UTOOLS) ==================== -->
+    <aside class="sidebar" id="sidebar-nav" aria-label="Menu lateral">
+      <div class="brand">
+        <img class="mac-icon brand-icon" src="assets/icons/icon-app.png" alt="" width="34" height="34" decoding="async">
+        <div class="brand-copy">
+          <div class="brand-name-row">
+            <span class="brand-name">DroidDeck</span>
+            <span class="brand-pro-badge pro-only">PRO</span>
+          </div>
+          <div class="brand-caption">Android e iPhone no PC</div>
+        </div>
+        <button type="button" class="icon-button side-close" id="nav-close" aria-label="Fechar menu">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <nav class="main-nav" aria-label="Principal">
+        <div class="nav-group-label">Dispositivo</div>
+        <button type="button" class="nav-item active" data-page="overview" aria-current="page">
+          <img class="mac-icon nav-icon" id="nav-device-icon" src="assets/icons/icon-device.png" alt="" width="22" height="22" decoding="async">
+          <span>Dispositivo</span>
+        </button>
+        <button type="button" class="nav-item" data-page="files">
+          <img class="mac-icon nav-icon" src="assets/icons/icon-files.png" alt="" width="22" height="22" decoding="async">
+          <span>Arquivos</span>
+        </button>
+        <button type="button" class="nav-item" data-page="apps">
+          <img class="mac-icon nav-icon" src="assets/icons/icon-apps.png" alt="" width="22" height="22" decoding="async">
+          <span>Aplicativos</span>
+        </button>
+        <button type="button" class="nav-item" data-page="backups">
+          <img class="mac-icon nav-icon" src="assets/icons/icon-backups.png" alt="" width="22" height="22" decoding="async">
+          <span>Backups</span>
+        </button>
+
+        <div class="nav-group-label nav-group-gap">Ferramentas e sistema</div>
+
+        <button type="button" class="nav-item" data-page="flash">
+          <img class="mac-icon nav-icon" src="assets/icons/icon-flash.png" alt="" width="22" height="22" decoding="async">
+          <span>Flash &amp; Firmware</span>
+        </button>
+        <button type="button" class="nav-item" data-page="kernels">
+          <img class="mac-icon nav-icon" src="assets/icons/icon-kernels.png" alt="" width="22" height="22" decoding="async">
+          <span>Kernels &amp; Root</span>
+        </button>
+        <button type="button" class="nav-item" data-page="ai">
+          <img class="mac-icon nav-icon" src="assets/icons/icon-ai.png" alt="" width="22" height="22" decoding="async">
+          <span>IA no Celular</span>
+        </button>
+        <button type="button" class="nav-item" data-page="harness">
+          <img class="mac-icon nav-icon" src="assets/icons/icon-harness.png" alt="" width="22" height="22" decoding="async">
+          <span>Assistente</span>
+        </button>
+        <button type="button" class="nav-item" data-page="system">
+          <img class="mac-icon nav-icon" src="assets/icons/icon-system.png" alt="" width="22" height="22" decoding="async">
+          <span>Sistema</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sidebar-device">
+        <span class="status-dot" id="side-status-dot" aria-hidden="true"></span>
+        <div class="sidebar-device-copy">
+          <strong id="side-device-name">Nenhum celular</strong>
+          <span id="side-device-serial">Conecte o cabo USB</span>
+        </div>
+      </div>
+
+      <button type="button" class="help-btn" data-action="open-tutorial">
+        <svg class="icon" aria-hidden="true"><use href="#i-help"/></svg>
+        <span>Ajuda e tutorial</span>
+      </button>
+    </aside>
+
+    <!-- ==================== ÁREA PRINCIPAL ==================== -->
+    <main class="workspace" id="main-content" tabindex="-1">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-button nav-toggle" id="nav-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="sidebar-nav">
+            <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+          </button>
+          <img class="mac-icon topbar-icon" id="page-title-icon" src="assets/icons/icon-device.png" alt="" width="24" height="24" decoding="async">
+          <h1 id="page-title">Dispositivo</h1>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="cmd-k-trigger" id="btn-open-cmdk" data-tip="Busca rápida (Ctrl+K): digite qualquer função em português para abrir ou rodar rotinas de 1 clique.">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <span>Buscar função</span>
+            <kbd>Ctrl+K</kbd>
+          </button>
+          <div class="mode-toggle-wrap">
+            <label for="pro-mode-switch" class="mode-label">
+              <span>Modo Pro</span>
+              <span class="free-tag">Grátis</span>
+            </label>
+            <button type="button" id="pro-mode-switch" class="switch" role="switch" aria-checked="false" aria-describedby="mode-hint">
+              <span class="visually-hidden">Alternar entre Modo Básico e Modo Pro gratuito</span>
+            </button>
+            <span id="mode-hint" class="visually-hidden">Exibe ou oculta controles avançados sem alterar configurações nem parar serviços.</span>
+          </div>
+
+          <label for="device-selector" class="visually-hidden pro-only">Selecionar aparelho Android</label>
+          <select id="device-selector" class="device-select pro-only">
+            <option value="">Aguardando dispositivo…</option>
+          </select>
+
+          <span class="status-pill waiting" id="connection-badge" role="status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="connection-text">Aguardando celular</span>
+          </span>
+
+          <span class="meta-battery" title="Bateria do celular">
+            <svg class="icon" aria-hidden="true"><use href="#i-battery"/></svg>
+            <span id="battery-text">—%</span>
+          </span>
+
+          <button type="button" class="button secondary compact" data-action="refresh">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+            <span>Atualizar</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="content-scroll">
+        <!-- ===================== 1. DISPOSITIVO (BANCADA 3UTOOLS) ===================== -->
+        <section class="page-view active" id="page-overview" data-view="overview" aria-label="Dispositivo">
+          <div class="notice info" id="offline-guide">
+            <svg class="icon" aria-hidden="true"><use href="#i-usb"/></svg>
+            <div class="notice-body">
+              <strong>Conecte seu Android ou iPhone para começar</strong>
+              <p>No Android, ligue via USB e aceite Depuração USB. No iPhone, plugue via USB e toque em Confiar (ou conecte em Modo Recovery / DFU para atualizar via IPSW).</p>
+            </div>
+            <button type="button" class="button secondary compact" data-action="refresh">Verificar conexão</button>
+          </div>
+
+          <!-- Abas horizontais segmentadas (macOS / 3uTools) -->
+          <div class="segmented-tabs" data-tab-group="overview" role="tablist" aria-label="Seções do dispositivo">
+            <button type="button" class="seg-tab active" role="tab" aria-selected="true" data-subtab="resumo">Resumo &amp; Tela</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-subtab="saude">Saúde &amp; Laudo</button>
+            <button type="button" class="seg-tab pro-only" role="tab" aria-selected="false" data-subtab="conectividade">Wi-Fi &amp; Área</button>
+            <button type="button" class="seg-tab pro-only" role="tab" aria-selected="false" data-subtab="espelhamento">Espelhamento &amp; Log</button>
+          </div>
+
+          <div class="active-pro-bar hidden" id="basic-overview-pro-bar" role="status"></div>
+
+          <div class="subtab-panel active" data-tab-group="overview" data-subtab-panel="resumo">
+
+          <!-- Cartão central estilo 3uTools: render do aparelho à esquerda + ficha técnica & armazenamento à direita -->
+          <article class="card workbench-card">
+            <div class="workbench-grid">
+              <div class="device-stage">
+                <div class="device-photo-frame" id="device-visual-slot">
+                  <img class="device-photo" src="assets/device-studio.png" alt="Ícone do smartphone conectado" width="154" height="304" decoding="async">
+                </div>
+                <span class="device-id-chip tabular hidden" id="device-id-badge">ID: —</span>
+                <div class="stage-status">
+                  <span class="status-dot idle" id="mirror-dot" aria-hidden="true"></span>
+                  <span id="mirror-status">Conecte o celular para espelhar</span>
+                </div>
+                <div class="stage-actions" id="android-stage-actions">
+                  <button type="button" class="button primary full-btn" data-action="mirror-embedded">
+                    <svg class="icon" aria-hidden="true"><use href="#i-screen"/></svg>
+                    <span id="mirror-button-text">Espelhar tela no app</span>
+                  </button>
+                  <button type="button" class="button secondary full-btn" data-action="capture">
+                    <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>
+                    <span>Capturar tela</span>
+                  </button>
+                  <button type="button" class="button danger-outline full-btn hidden" data-action="mirror-stop" id="btn-stop-mirror">Parar espelhamento</button>
+                </div>
+                <div class="stage-pro-actions pro-only" id="android-stage-pro-actions">
+                  <button type="button" class="button secondary compact" data-action="mirror-popout"><svg class="icon" aria-hidden="true"><use href="#i-popout"/></svg><span>Janela solta</span></button>
+                  <button type="button" class="button secondary compact" data-action="mirror-record-toggle" id="btn-record-mirror"><svg class="icon rec-icon" aria-hidden="true"><use href="#i-record"/></svg><span id="btn-record-mirror-label">Gravar MP4</span></button>
+                </div>
+              </div>
+
+              <div class="device-specs-pane">
+                <header class="specs-header">
+                  <div>
+                    <h2 id="device-model">Nenhum celular conectado</h2>
+                    <p class="subtle-text" id="mirror-description">Veja a tela ao vivo ao lado deste painel e controle o aparelho com mouse e teclado.</p>
+                  </div>
+                  <div class="specs-header-right">
+                    <span class="badge warning-status" id="device-state">Offline</span>
+                    <button type="button" class="button secondary compact" data-action="reconnect">Reconectar</button>
+                  </div>
+                </header>
+
+                <dl class="spec-table">
+                  <div class="spec-row">
+                    <dt>ID do modelo</dt>
+                    <dd class="mono" id="model-id-value">—</dd>
+                  </div>
+                  <div class="spec-row">
+                    <dt>Sistema</dt>
+                    <dd id="android-value">—</dd>
+                  </div>
+                  <div class="spec-row">
+                    <dt>Bateria</dt>
+                    <dd id="battery-value">—</dd>
+                  </div>
+                  <div class="spec-row">
+                    <dt>Armazenamento</dt>
+                    <dd id="storage-value">—</dd>
+                  </div>
+                  <div class="spec-row hidden" id="ios-serial-row">
+                    <dt>Série / Ativação</dt>
+                    <dd class="mono" id="ios-serial-value">—</dd>
+                  </div>
+                  <div class="spec-row pro-only">
+                    <dt id="ram-label">Memória RAM</dt>
+                    <dd id="ram-value">—</dd>
+                  </div>
+                  <div class="spec-row pro-only">
+                    <dt id="ip-label">Conexão / IP</dt>
+                    <dd id="ip-value">—</dd>
+                  </div>
+                </dl>
+
+                <!-- Barra de armazenamento inspirada no 3uTools -->
+                <div class="storage-block">
+                  <div class="storage-head">
+                    <span>Capacidade interna</span>
+                    <span class="tabular" id="storage-bar-pct">Sem leitura</span>
+                  </div>
+                  <div class="storage-track" role="progressbar" aria-label="Uso de armazenamento do aparelho" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="storage-bar-role">
+                    <div class="storage-fill" id="storage-bar-fill"></div>
+                  </div>
+                </div>
+
+                <!-- Ponte de Teclado do PC -> Celular -->
+                <div class="keyboard-bridge-strip" id="keyboard-bridge-strip">
+                  <div class="kb-strip-left">
+                    <svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg>
+                    <div>
+                      <strong>Teclado do PC no celular</strong>
+                      <small id="keyboard-bridge-status">Ativa automaticamente ao digitar no celular ou no espelhamento</small>
+                    </div>
+                  </div>
+                  <div class="kb-strip-actions">
+                    <label class="checkbox-row" style="margin:0"><input id="auto-phone-keyboard" type="checkbox" checked><span>Automático</span></label>
+                    <button type="button" class="button secondary compact" id="btn-toggle-phone-keyboard" data-action="toggle-phone-keyboard">Digitar agora (Ctrl+Alt+K)</button>
+                  </div>
+                </div>
+
+                <!-- Controles físicos essenciais -->
+                <div class="controls-block">
+                  <div class="block-label">Botões do celular</div>
+                  <div class="remote-pad">
+                    <button type="button" class="pad-btn" data-key="4"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg><span>Voltar</span></button>
+                    <button type="button" class="pad-btn" data-key="3"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Início</span></button>
+                    <button type="button" class="pad-btn" data-key="187"><svg class="icon" aria-hidden="true"><use href="#i-recents"/></svg><span>Recentes</span></button>
+                    <button type="button" class="pad-btn" data-key="25"><svg class="icon" aria-hidden="true"><use href="#i-voldown"/></svg><span>Vol -</span></button>
+                    <button type="button" class="pad-btn" data-key="24"><svg class="icon" aria-hidden="true"><use href="#i-volup"/></svg><span>Vol +</span></button>
+                    <button type="button" class="pad-btn" data-key="26"><svg class="icon" aria-hidden="true"><use href="#i-power"/></svg><span>Tela</span></button>
+                  </div>
+                  <div class="remote-pad remote-pad-media pro-only">
+                    <button type="button" class="pad-btn" data-key="88">Faixa anterior</button>
+                    <button type="button" class="pad-btn" data-key="85">Reproduzir / pausar</button>
+                    <button type="button" class="pad-btn" data-key="87">Próxima faixa</button>
+                  </div>
+                  <div class="brightness-row pro-only">
+                    <label for="brightness-slider">Brilho da tela</label>
+                    <input id="brightness-slider" type="range" min="15" max="255" value="160">
+                    <button type="button" class="button secondary compact" data-action="set-brightness">Aplicar</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Painel rápido iPhone / iOS (Normal, Recovery/iTunes, DFU) -->
+          <article class="card ios-card hidden" id="ios-control-card">
+            <header class="section-heading">
+              <div>
+                <h3 id="ios-card-title">Controle do iPhone via USB</h3>
+                <p class="subtle-text" id="ios-card-desc">Autorize com sua senha no iPhone, gerencie backups ou abra Flash &amp; Firmware para atualizar via IPSW</p>
+              </div>
+              <span class="badge active-status" id="ios-mode-badge">Modo Normal</span>
+            </header>
+
+            <div class="btn-row" style="margin-top:0">
+              <button type="button" class="button primary compact ios-normal-only" data-action="ios-pair">Autorizar / Confiar (senha)</button>
+              <button type="button" class="button secondary compact ios-normal-only" data-action="ios-devmode">Modo de Desenvolvedor</button>
+              <button type="button" class="button secondary compact" data-page="flash" data-open-subtab="iphone">Abrir Smart Flash IPSW</button>
+              <button type="button" class="button secondary compact ios-normal-only" data-action="ios-enter-recovery" id="btn-ios-enter-rec">Entrar em Recovery</button>
+              <button type="button" class="button secondary compact" data-action="ios-exit-recovery" id="btn-ios-exit-rec">Sair do Recovery</button>
+              <button type="button" class="button secondary compact ios-normal-only" data-action="ios-backup">Backup iPhone</button>
+              <button type="button" class="button secondary compact ios-normal-only" data-action="ios-screenshot">Capturar tela</button>
+              <button type="button" class="button danger-outline compact ios-normal-only" data-action="ios-reboot">Reiniciar</button>
+            </div>
+            <div class="ios-ipsw-status hidden" id="ios-ipsw-status" role="status"></div>
+          </article>
+          </div> <!-- /subtab resumo -->
+
+          <!-- SUB-ABA: SAÚDE & LAUDO DE HARDWARE (ESTILO 3UTOOLS) -->
+          <div class="subtab-panel" data-tab-group="overview" data-subtab-panel="saude">
+            <article class="card">
+              <header class="section-heading">
+                <div>
+                  <h3>Laudo de Saúde &amp; Verificação de Hardware</h3>
+                  <p class="subtle-text">Avalie bateria, temperatura, armazenamento, bootloader e segurança em 1 clique — com exportação de laudo</p>
+                </div>
+                <div class="btn-row" style="margin-top:0">
+                  <button type="button" class="button primary compact" data-action="device-health-scan">Verificar saúde agora</button>
+                  <button type="button" class="button secondary compact" data-action="device-health-export" data-format="html">Exportar HTML</button>
+                  <button type="button" class="button ghost compact" data-action="device-health-export" data-format="txt">Exportar TXT</button>
+                </div>
+              </header>
+              <div class="health-summary-bar" id="health-report-summary" aria-live="polite">
+                <span class="badge" id="health-score-badge">Sem leitura</span>
+                <span class="badge active-status" data-tip="O DroidDeck roda 100% no seu PC — nenhum serial, UDID ou dado do seu celular é enviado para servidores externos.">100% Local · Zero Telemetria</span>
+                <span class="subtle-text" id="health-device-meta">Conecte o celular e clique em Verificar saúde agora.</span>
+              </div>
+              <div class="health-spark-wrap" id="health-spark-wrap">
+                <div class="health-spark-head">
+                  <strong>Monitor ao Vivo (Bateria &amp; Temperatura)</strong>
+                  <small id="health-spark-meta">Coletando leituras automaticamente enquanto o celular está conectado</small>
+                </div>
+                <svg id="health-sparkline-svg" viewBox="0 0 420 68" preserveAspectRatio="none" aria-label="Gráfico leve de bateria e temperatura">
+                  <polyline id="spark-batt-line" fill="none" stroke="#0071e3" stroke-width="2.2" points="" />
+                  <polyline id="spark-temp-line" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3" points="" />
+                </svg>
+              </div>
+              <div class="health-grid" id="health-checks-grid">
+                <div class="empty-state">Os cartões de diagnóstico (Bateria, Armazenamento, Bootloader e Segurança) aparecerão aqui.</div>
+              </div>
+            </article>
+
+            <!-- ANTIVÍRUS LEVE & LIMPEZA DE VÍRUS (1 CLIQUE · 0% GPU) -->
+            <article class="card" style="margin-top:14px">
+              <header class="section-heading">
+                <div>
+                  <h3>Limpar Vírus &amp; Ameaças (Leve · 1 Clique)</h3>
+                  <p class="subtle-text">Varre adwares, apps suspeitos fora da loja, permissões abusivas (Acessibilidade/Admin), APKs soltos e reativa o Play Protect — sem deixar antivírus pesado rodando</p>
+                </div>
+                <div class="btn-row" style="margin-top:0">
+                  <button type="button" class="button primary compact" data-action="security-quick-clean">Limpar Vírus Agora</button>
+                  <button type="button" class="button secondary compact" data-action="security-scan-android">Só Escanear Celular</button>
+                  <button type="button" class="button ghost compact" data-action="security-scan-pc">Escanear PC (Defender)</button>
+                </div>
+              </header>
+              <div class="health-summary-bar" id="security-summary-bar" aria-live="polite">
+                <span class="badge" id="security-risk-badge">Aguardando varredura</span>
+                <span class="subtle-text" id="security-summary-text">Plugue o celular e clique em Limpar Vírus Agora para limpar ameaças e caches com segurança.</span>
+              </div>
+              <div class="driver-catalog-list" id="security-findings-list" style="margin-top:8px">
+                <div class="empty-state">Os alertas de segurança e botões de remoção rápida aparecerão aqui.</div>
+              </div>
+            </article>
+          </div>
+
+          <!-- SUB-ABA PRO: WI-FI, ÁREA DE TRANSFERÊNCIA E NOTIFICAÇÕES -->
+          <div class="subtab-panel pro-only" data-tab-group="overview" data-subtab-panel="conectividade" role="tabpanel">
+            <div class="two-col-grid">
+              <article class="card" id="pro-wifi-card">
+                <header class="section-heading">
+                  <h3>ADB via Wi-Fi</h3>
+                  <button type="button" class="button secondary compact" data-action="wifi-enable"><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg>USB para Wi-Fi</button>
+                </header>
+                <p class="subtle-text">Conecte pela rede local sem cabo ou pareie com a Depuração sem fio do Android 11+.</p>
+                <label class="field-label" for="wifi-endpoint">Endereço IP e porta</label>
+                <div class="inline-input">
+                  <input id="wifi-endpoint" type="text" placeholder="192.168.1.50:5555" autocorrect="off" autocapitalize="none" spellcheck="false">
+                  <button type="button" class="button primary compact" data-action="wifi-connect">Conectar</button>
+                </div>
+                <label class="field-label" for="wifi-pair-endpoint">Pareamento sem fio (Android 11+)</label>
+                <div class="inline-input">
+                  <input id="wifi-pair-endpoint" type="text" placeholder="IP:porta" autocorrect="off" autocapitalize="none" spellcheck="false">
+                  <label for="wifi-pair-code" class="visually-hidden">Código de 6 dígitos</label>
+                  <input id="wifi-pair-code" type="text" inputmode="numeric" placeholder="Código" style="max-width:112px">
+                  <button type="button" class="button secondary compact" data-action="wifi-pair">Parear</button>
+                </div>
+              </article>
+
+              <article class="card">
+                <header class="section-heading">
+                  <h3>Área de transferência</h3>
+                  <button type="button" class="button secondary compact" data-action="clipboard-from-phone"><svg class="icon" aria-hidden="true"><use href="#i-clip"/></svg>Copiar do celular</button>
+                </header>
+                <p class="subtle-text">Envie texto do PC para o Android ou puxe o texto copiado no aparelho.</p>
+                <label class="field-label" for="clipboard-input">Texto para enviar (vazio usa Ctrl+C do PC)</label>
+                <div class="inline-input">
+                  <input id="clipboard-input" type="text" placeholder="Digite ou cole um texto">
+                  <button type="button" class="button primary compact" data-action="clipboard-to-phone">Enviar</button>
+                </div>
+              </article>
+            </div>
+
+            <article class="card" id="pro-notifications-card">
+              <header class="section-heading">
+                <h3>Notificações do Android</h3>
+                <button type="button" class="button secondary compact" data-action="load-notifications"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>Ler notificações</button>
+              </header>
+              <div class="scroll-list" id="notifications-list">
+                <div class="empty-state">Clique em Ler notificações para ver os alertas ativos no aparelho</div>
+              </div>
+            </article>
+          </div>
+
+          <!-- SUB-ABA PRO: ESPELHAMENTO & LOG AO VIVO -->
+          <div class="subtab-panel pro-only" data-tab-group="overview" data-subtab-panel="espelhamento" role="tabpanel">
+            <article class="card" id="pro-scrcpy-card">
+              <header class="section-heading">
+                <h3>Parâmetros do espelhamento integrado</h3>
+                <button type="button" class="button secondary compact" data-action="save-mirror-settings">Salvar perfil</button>
+              </header>
+              <div class="mirror-config-grid">
+                <div class="field-group">
+                  <label for="mirror-max-size">Resolução máxima</label>
+                  <select id="mirror-max-size">
+                    <option value="0">Nativa</option>
+                    <option value="1600">1600p</option>
+                    <option value="1280" selected>1280p (Equilibrado)</option>
+                    <option value="1024">1024p (Mais leve)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="mirror-bitrate">Taxa de vídeo</label>
+                  <select id="mirror-bitrate">
+                    <option value="4M">4 Mbps</option>
+                    <option value="8M" selected>8 Mbps</option>
+                    <option value="12M">12 Mbps</option>
+                    <option value="16M">16 Mbps</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="mirror-fps">Quadros por segundo</label>
+                  <select id="mirror-fps">
+                    <option value="30">30 FPS</option>
+                    <option value="60" selected>60 FPS</option>
+                    <option value="120">120 FPS</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="mirror-keyboard-mode">Modo de teclado</label>
+                  <select id="mirror-keyboard-mode">
+                    <option value="sdk" selected>SDK + acentos PT-BR (Recomendado)</option>
+                    <option value="uhid">Teclado físico UHID</option>
+                  </select>
+                </div>
+                <label class="checkbox-row"><input id="mirror-audio" type="checkbox"><span>Transmitir áudio do celular</span></label>
+                <label class="checkbox-row"><input id="mirror-screen-off" type="checkbox"><span>Apagar tela física enquanto espelha</span></label>
+                <button type="button" class="button secondary compact" data-action="open-android-keyboard-settings">Layout ABNT2 no Android</button>
+              </div>
+            </article>
+
+            <article class="card">
+              <header class="section-heading">
+                <h3>Registro de atividades</h3>
+                <span class="badge">Ao vivo</span>
+              </header>
+              <div class="scroll-list" id="activity-list">
+                <div class="empty-state">Aguardando eventos do aparelho</div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================== 2. ARQUIVOS ===================== -->
+        <section class="page-view" id="page-files" data-view="files" aria-label="Arquivos">
+          <header class="module-header">
+            <div class="module-header-main">
+              <img class="mac-icon module-icon" src="assets/icons/icon-files.png" alt="" width="40" height="40" decoding="async">
+              <div>
+                <h2>Arquivos do aparelho</h2>
+                <p class="subtle-text">Navegue pelas pastas do celular para baixar para o PC ou enviar documentos</p>
+              </div>
+            </div>
+            <div class="module-actions">
+              <button type="button" class="button secondary pro-only" data-action="push-folder">Enviar pasta</button>
+              <button type="button" class="button primary" data-action="push-file">
+                <svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>
+                <span>Enviar arquivo</span>
+              </button>
+            </div>
+          </header>
+
+          <div class="quick-folder-bar" id="android-folder-bar" role="group" aria-label="Pastas comuns do Android">
+            <button type="button" class="chip-btn" data-folder="/sdcard/Download">Downloads</button>
+            <button type="button" class="chip-btn" data-folder="/sdcard/DCIM">Fotos e Câmera</button>
+            <button type="button" class="chip-btn" data-folder="/sdcard/Documents">Documentos</button>
+            <button type="button" class="chip-btn" data-folder="/sdcard/Pictures">Imagens</button>
+            <button type="button" class="chip-btn pro-only" data-folder="/sdcard">Raiz (/sdcard)</button>
+          </div>
+
+          <div class="quick-folder-bar hidden" id="ios-folder-bar" role="group" aria-label="Pastas do iPhone (AFC)">
+            <button type="button" class="chip-btn" data-folder="/">Raiz iPhone</button>
+            <button type="button" class="chip-btn" data-folder="/DCIM">Fotos (DCIM)</button>
+            <button type="button" class="chip-btn" data-folder="/Downloads">Downloads</button>
+            <button type="button" class="chip-btn" data-folder="/Books">Livros</button>
+            <button type="button" class="chip-btn" data-folder="/Music">Músicas</button>
+          </div>
+
+          <article class="card table-card">
+            <div class="card-toolbar pro-only">
+              <div class="path-control">
+                <label for="remote-path" class="visually-hidden">Caminho no Android</label>
+                <div class="input-with-icon">
+                  <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
+                  <input id="remote-path" type="text" value="/sdcard/Download" autocorrect="off" autocapitalize="none" spellcheck="false">
+                </div>
+              </div>
+              <button type="button" class="button secondary compact" data-action="list-files">Abrir caminho</button>
+            </div>
+
+            <div class="file-path-bar">
+              <button type="button" class="text-button" data-action="parent-folder">‹ Voltar uma pasta</button>
+              <span class="tabular muted-text" id="file-count">Escolha uma pasta acima para listar</span>
+              <button type="button" class="button secondary compact" data-action="list-files">Atualizar</button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <caption class="visually-hidden">Lista de arquivos e pastas no celular conectado</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" class="check-col pro-only"><input id="select-all-files" type="checkbox" aria-label="Selecionar todos os arquivos"></th>
+                    <th scope="col">Nome</th>
+                    <th scope="col" style="width:120px">Tipo</th>
+                    <th scope="col" class="actions-col">Ação</th>
+                  </tr>
+                </thead>
+                <tbody id="file-list">
+                  <tr class="empty-row"><td colspan="4">Conecte o celular e escolha uma pasta acima</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-footer pro-only">
+              <span class="muted-text" id="file-operation-status">Seleção múltipla disponível no Modo Pro</span>
+              <button type="button" class="button primary compact" data-action="pull-selected">
+                <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                <span>Baixar selecionados</span>
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================== 3. APLICATIVOS ===================== -->
+        <section class="page-view" id="page-apps" data-view="apps" aria-label="Aplicativos">
+          <header class="module-header">
+            <div class="module-header-main">
+              <img class="mac-icon module-icon" src="assets/icons/icon-apps.png" alt="" width="40" height="40" decoding="async">
+              <div>
+                <h2>Aplicativos instalados</h2>
+                <p class="subtle-text">Abra apps no celular, instale pacotes .apk ou remova aplicativos</p>
+              </div>
+            </div>
+            <div class="module-actions">
+              <button type="button" class="button secondary" data-action="install-apk">
+                <svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>
+                <span id="btn-install-pkg-label">Instalar APK / IPA</span>
+              </button>
+              <button type="button" class="button primary" data-action="load-packages">
+                <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+                <span>Carregar lista</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- Loja e Conta vinculada (Apple ID via ipatool 2FA / Google Play no Android) -->
+          <article class="card store-card">
+            <header class="section-heading">
+              <div>
+                <h3>Baixar aplicativos com sua conta (Apple ID / Google Play)</h3>
+                <p class="subtle-text" id="store-account-desc">No iPhone, vincule sua conta Apple com 2FA oficial (ipatool) para baixar e instalar direto. No Android, abre direto na sua Google Play.</p>
+              </div>
+              <span class="badge" id="store-account-badge">Conta pronta</span>
+            </header>
+            <div class="inline-input">
+              <label for="store-search-input" class="visually-hidden">Buscar aplicativo na loja</label>
+              <input id="store-search-input" type="search" placeholder="Ex.: WhatsApp, Spotify, Instagram, Telegram">
+              <button type="button" class="button primary compact" data-action="store-search">Buscar na loja</button>
+              <button type="button" class="button secondary compact" data-action="store-apple-login" id="btn-apple-login">Vincular Apple ID (2FA)</button>
+            </div>
+            <div class="model-catalog hidden" id="store-results-list" style="margin-top:10px;max-height:220px"></div>
+          </article>
+
+          <article class="card table-card">
+            <search class="card-toolbar">
+              <div class="path-control">
+                <label for="app-search" class="visually-hidden">Buscar aplicativo</label>
+                <div class="input-with-icon">
+                  <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+                  <input id="app-search" type="search" placeholder="Buscar aplicativo" autocorrect="off" autocapitalize="none" spellcheck="false">
+                </div>
+              </div>
+              <label class="checkbox-row pro-only" style="margin:0"><input id="apps-include-system" type="checkbox"><span>Incluir apps do sistema</span></label>
+              <label class="checkbox-row" style="margin:0"><input id="apps-safe-only" type="checkbox"><span>Seguros p/ limpeza (grátis)</span></label>
+              <span class="badge tabular" id="apps-count">0 aplicativos</span>
+            </search>
+            <div class="table-wrap">
+              <table class="data-table">
+                <caption class="visually-hidden">Lista de aplicativos instalados no celular Android</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Aplicativo / Pacote</th>
+                    <th scope="col" style="width:180px">Situação</th>
+                    <th scope="col" style="width:310px">Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="apps-list">
+                  <tr class="empty-row"><td colspan="3">Clique em Carregar lista para ver os apps do celular conectado</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===================== 4. BACKUPS ===================== -->
+        <section class="page-view" id="page-backups" data-view="backups" aria-label="Backups">
+          <header class="module-header">
+            <div class="module-header-main">
+              <img class="mac-icon module-icon" src="assets/icons/icon-backups.png" alt="" width="40" height="40" decoding="async">
+              <div>
+                <h2>Cópias de segurança</h2>
+                <p class="subtle-text">Salve fotos, vídeos e documentos no computador com verificação SHA-256</p>
+              </div>
+            </div>
+            <div class="module-actions">
+              <button type="button" class="button primary" data-action="backup-now">
+                <svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg>
+                <span>Fazer backup agora</span>
+              </button>
+            </div>
+          </header>
+
+          <div class="active-pro-bar hidden" id="basic-backup-pro-bar" role="status"></div>
+
+          <article class="card" id="backup-hero-card">
+            <header class="section-heading">
+              <div>
+                <h3 id="backup-state-title">Pronto para salvar uma cópia</h3>
+                <p class="subtle-text" id="backup-state-description">Cada backup é salvo em uma nova pasta com data, preservando cópias anteriores.</p>
+              </div>
+              <span class="badge" id="backup-state-badge">Local</span>
+            </header>
+
+            <label class="checkbox-row backup-schedule"><input id="backup-daily" type="checkbox"><span>Fazer backup automático 1 vez por dia ao conectar o celular</span></label>
+
+            <div class="progress-track hidden" id="backup-progress-track"><div class="progress-bar" id="backup-progress-bar"></div></div>
+            <div class="progress-meta hidden" id="backup-progress-meta"><span id="backup-progress-text">Preparando…</span><span class="tabular" id="backup-progress-percent"></span></div>
+
+            <div class="metrics-strip">
+              <div class="metric-cell"><span>Último backup</span><strong class="tabular" id="backup-last-date">Nenhum registrado</strong></div>
+              <div class="metric-cell"><span>Arquivos salvos</span><strong class="tabular" id="backup-last-count">—</strong></div>
+              <div class="metric-cell"><span>Verificação</span><strong class="integrity-good" id="backup-integrity">—</strong></div>
+            </div>
+
+            <footer class="card-actions">
+              <button type="button" class="button secondary" data-action="verify-backup"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Verificar integridade</button>
+              <button type="button" class="button danger-outline hidden" id="cancel-backup" data-action="cancel-backup">Cancelar backup</button>
+            </footer>
+          </article>
+
+          <div class="pro-section pro-only">
+            <div class="pro-section-head">
+              <span class="pro-tag">Avançado · Modo Pro</span>
+              <span>Pasta personalizada, segunda cópia na nuvem (OneDrive / Drive / rclone crypt) e histórico</span>
+            </div>
+
+            <div class="notice warning hidden" id="backup-cloud-warning">
+              <svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg>
+              <div class="notice-body">
+                <strong>Segunda cópia na nuvem não configurada</strong>
+                <p>Os backups locais continuam funcionando normalmente. Configure abaixo para enviar uma cópia extra.</p>
+              </div>
+            </div>
+
+            <div class="two-col-grid">
+              <article class="card" id="pro-backup-folder-card">
+                <header class="section-heading">
+                  <h3>Pasta no computador</h3>
+                  <span class="badge active-status">Ativo</span>
+                </header>
+                <p class="path-display mono" id="backup-root-display">Documents\DroidDeckBackups</p>
+                <p class="subtle-text">Snapshots por modelo e data são mantidos automaticamente.</p>
+                <button type="button" class="button secondary" data-action="choose-backup-folder">Alterar pasta local</button>
+              </article>
+
+              <article class="card">
+                <header class="section-heading">
+                  <h3>Destino na nuvem</h3>
+                  <span class="badge warning-status" id="cloud-state-badge">Não configurado</span>
+                </header>
+                <label class="field-label" for="cloud-folder">Pasta sincronizada (OneDrive / Drive)</label>
+                <div class="inline-input">
+                  <input id="cloud-folder" type="text" placeholder="Selecione uma pasta">
+                  <button type="button" class="button secondary compact" data-action="choose-cloud-folder">Escolher</button>
+                </div>
+                <label class="field-label" for="rclone-remote">Ou remote rclone crypt</label>
+                <input id="rclone-remote" type="text" placeholder="remote-crypt:backups/Android" autocorrect="off" autocapitalize="none" spellcheck="false">
+                <label class="checkbox-row"><input id="backup-to-cloud" type="checkbox"><span>Enviar próximos backups para a nuvem</span></label>
+                <button type="button" class="button secondary" data-action="save-backup-settings">Salvar destino</button>
+              </article>
+            </div>
+
+            <article class="card">
+              <header class="section-heading">
+                <h3>Histórico de backups</h3>
+                <span class="badge tabular" id="history-count">—</span>
+              </header>
+              <div class="history-list" id="backup-history">
+                <div class="empty-state">Nenhum backup encontrado</div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================== 5. IA NO CELULAR ===================== -->
+        <section class="page-view" id="page-ai" data-view="ai" aria-label="IA no Celular">
+          <header class="module-header">
+            <div class="module-header-main">
+              <img class="mac-icon module-icon" src="assets/icons/icon-ai.png" alt="" width="40" height="40" decoding="async">
+              <div>
+                <h2>IA local no celular</h2>
+                <p class="subtle-text">Rode um modelo GGUF no hardware do aparelho e converse aqui sem nuvem</p>
+              </div>
+            </div>
+            <div class="module-actions">
+              <span class="status-pill waiting" id="ai-server-pill" role="status"><span class="status-dot" aria-hidden="true"></span><span id="ai-server-status">IA parada</span></span>
+            </div>
+          </header>
+
+          <div class="active-pro-bar hidden" id="basic-ai-pro-bar" role="status"></div>
+
+          <div class="split-layout">
+            <article class="card chat-card">
+              <header class="section-heading">
+                <h3 id="ai-chat-heading">Conversa local</h3>
+                <div class="inline-actions">
+                  <span class="badge tabular" id="ai-stats">Pronto</span>
+                  <button type="button" class="button secondary compact" data-action="ai-clear-chat">Limpar</button>
+                </div>
+              </header>
+
+              <div class="chat-messages" id="chat-messages" aria-live="polite">
+                <div class="chat-welcome">
+                  <strong>Como começar</strong>
+                  <p>1. Escolha um modelo ao lado e clique em Baixar.<br>
+                     2. Clique em Iniciar IA para carregar no aparelho.<br>
+                     3. Envie sua mensagem abaixo.</p>
+                </div>
+              </div>
+
+              <div class="chat-composer">
+                <label for="ai-chat-input" class="visually-hidden">Mensagem para a IA no celular</label>
+                <textarea id="ai-chat-input" rows="2" placeholder="Escreva sua mensagem (Enter envia)"></textarea>
+                <div class="chat-composer-actions">
+                  <button type="button" class="button danger-outline compact hidden" id="ai-stop-gen" data-action="ai-chat-cancel">Interromper</button>
+                  <button type="button" class="button primary" id="ai-send-btn" data-action="ai-chat-send">
+                    <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+                    <span>Enviar</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <div class="side-stack">
+              <article class="card">
+                <header class="section-heading">
+                  <h3>Motor no aparelho</h3>
+                  <span class="badge" id="ai-runtime-badge">Verificando…</span>
+                </header>
+
+                <label class="field-label" for="ai-model-select">Modelo instalado</label>
+                <div class="inline-input">
+                  <select id="ai-model-select" class="full-select">
+                    <option value="">Nenhum modelo baixado</option>
+                  </select>
+                  <button type="button" class="button danger-outline compact pro-only" data-action="ai-delete-model" aria-label="Remover modelo selecionado">Remover</button>
+                </div>
+
+                <div class="btn-row">
+                  <button type="button" class="button primary" data-action="ai-start">Iniciar IA</button>
+                  <button type="button" class="button danger-outline" data-action="ai-stop">Parar IA</button>
+                </div>
+
+                <div class="pro-inline-box pro-only">
+                  <div class="pro-section-head">
+                    <span class="pro-tag">Avançado · Modo Pro</span>
+                  </div>
+                  <div class="params-grid">
+                    <div class="field-group"><label for="ai-device-port">Porta Android</label><input id="ai-device-port" type="text" inputmode="numeric" value="8081"></div>
+                    <div class="field-group"><label for="ai-local-port">Porta PC</label><input id="ai-local-port" type="text" inputmode="numeric" value="11435"></div>
+                    <div class="field-group"><label for="ai-threads">Threads CPU</label><input id="ai-threads" type="text" inputmode="numeric" value="4"></div>
+                    <div class="field-group"><label for="ai-ctx">Contexto</label><input id="ai-ctx" type="text" inputmode="numeric" value="2048"></div>
+                  </div>
+                  <label class="field-label" for="ai-system-prompt">Instrução do sistema</label>
+                  <input id="ai-system-prompt" type="text" placeholder="Como a IA deve responder">
+                  <div class="btn-row">
+                    <button type="button" class="button secondary compact" data-action="ai-connect-bridge">Conectar Termux / Ollama</button>
+                    <button type="button" class="button secondary compact" data-action="ai-import-runtime">Importar llama-server</button>
+                    <button type="button" class="button secondary compact" data-action="ai-import-model">Enviar .gguf do PC</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card">
+                <header class="section-heading">
+                  <h3>Modelos recomendados</h3>
+                  <button type="button" class="button secondary compact" data-action="ai-refresh">Atualizar</button>
+                </header>
+
+                <div class="progress-track hidden" id="ai-dl-track"><div class="progress-bar" id="ai-dl-bar"></div></div>
+                <div class="progress-meta hidden" id="ai-dl-meta">
+                  <span id="ai-dl-text">Baixando…</span>
+                  <button type="button" class="text-button" data-action="ai-cancel-download">Cancelar</button>
+                </div>
+
+                <div class="model-catalog" id="ai-catalog-list"></div>
+
+                <div class="pro-only" style="margin-top:12px">
+                  <label class="field-label" for="ai-custom-url">Link GGUF personalizado</label>
+                  <div class="inline-input">
+                    <input id="ai-custom-url" type="url" placeholder="https://huggingface.co/.../modelo.gguf" autocorrect="off" autocapitalize="none" spellcheck="false">
+                    <button type="button" class="button secondary compact" data-action="ai-download-custom">Baixar</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== 6. ASSISTENTE AUTOMÁTICO (PHONE HARNESS) ===================== -->
+        <section class="page-view" id="page-harness" data-view="harness" aria-label="Assistente">
+          <header class="module-header">
+            <div class="module-header-main">
+              <img class="mac-icon module-icon" src="assets/icons/icon-harness.png" alt="" width="40" height="40" decoding="async">
+              <div>
+                <h2>Assistente automático</h2>
+                <p class="subtle-text">Descreva uma tarefa para o assistente abrir apps, rolar a tela e tocar em botões</p>
+              </div>
+            </div>
+            <div class="module-actions pro-only">
+              <button type="button" class="button secondary compact" id="btn-harness-awake" data-action="harness-awake-toggle">Manter acordado</button>
+              <button type="button" class="button secondary compact" data-action="harness-mdns"><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg>mDNS</button>
+              <button type="button" class="button secondary compact" data-action="harness-inspect"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>Ler tela UI</button>
+            </div>
+          </header>
+
+          <div class="split-layout">
+            <article class="card chat-card">
+              <header class="section-heading">
+                <h3>Executar tarefa no celular</h3>
+                <span class="badge" id="harness-agent-badge">Pronto</span>
+              </header>
+
+              <label class="field-label" for="harness-goal">Objetivo</label>
+              <textarea id="harness-goal" rows="2" placeholder="Ex.: Abra o YouTube e pesquise música instrumental"></textarea>
+
+              <div class="params-grid pro-only" style="margin-top:12px">
+                <div class="field-group"><label for="harness-endpoint">Endpoint LLM</label><input id="harness-endpoint" type="url" value="http://127.0.0.1:11435" autocorrect="off" autocapitalize="none" spellcheck="false"></div>
+                <div class="field-group"><label for="harness-model">Modelo (opcional)</label><input id="harness-model" type="text" placeholder="local-android / qwen2.5" autocorrect="off" autocapitalize="none" spellcheck="false"></div>
+                <div class="field-group"><label for="harness-apikey">Chave API (se nuvem)</label><input id="harness-apikey" type="password" placeholder="Vazio para IA local"></div>
+                <div class="field-group"><label for="harness-max-steps">Máximo de passos</label><input id="harness-max-steps" type="text" inputmode="numeric" value="10"></div>
+              </div>
+
+              <div class="btn-row">
+                <button type="button" class="button primary" id="btn-harness-run" data-action="harness-agent-run">
+                  <svg class="icon" aria-hidden="true"><use href="#i-bot"/></svg>
+                  <span>Executar tarefa</span>
+                </button>
+                <button type="button" class="button danger-outline hidden" id="btn-harness-stop" data-action="harness-agent-stop">Parar</button>
+                <button type="button" class="button secondary compact" data-action="harness-clear-steps">Limpar passos</button>
+              </div>
+
+              <div class="chat-messages" id="harness-steps" style="margin-top:12px" aria-live="polite">
+                <div class="chat-welcome">
+                  <strong>Pronto para automatizar</strong>
+                  <p>Com a IA local ativa ou um endpoint configurado no Modo Pro, o assistente lê a tela e executa passo a passo sem nunca digitar senhas ou PINs.</p>
+                </div>
+              </div>
+            </article>
+
+            <div class="side-stack pro-only">
+              <article class="card">
+                <header class="section-heading">
+                  <h3>Comandos manuais</h3>
+                  <span class="badge" id="harness-app-badge">App: —</span>
+                </header>
+
+                <label class="field-label" for="harness-open-input">Abrir aplicativo</label>
+                <div class="inline-input">
+                  <input id="harness-open-input" type="text" placeholder="WhatsApp, YouTube, Chrome">
+                  <button type="button" class="button secondary compact" data-action="harness-open-app">Abrir</button>
+                </div>
+
+                <label class="field-label" for="harness-tap-input">Tocar em texto na tela</label>
+                <div class="inline-input">
+                  <input id="harness-tap-input" type="text" placeholder="Pesquisar, Configurações">
+                  <button type="button" class="button secondary compact" data-action="harness-tap-text">Tocar</button>
+                </div>
+
+                <label class="field-label" for="harness-type-input">Digitar no campo ativo</label>
+                <div class="inline-input">
+                  <input id="harness-type-input" type="text" placeholder="Texto">
+                  <button type="button" class="button secondary compact" data-action="harness-type">Digitar</button>
+                </div>
+
+                <div class="remote-pad" style="margin-top:12px">
+                  <button type="button" class="pad-btn" data-action="harness-scroll" data-dir="up">Rolar acima</button>
+                  <button type="button" class="pad-btn" data-action="harness-scroll" data-dir="down">Rolar abaixo</button>
+                  <button type="button" class="pad-btn" data-action="harness-press" data-hkey="enter">Enter</button>
+                  <button type="button" class="pad-btn" data-action="harness-swipe" data-dir="left">Deslizar esq.</button>
+                  <button type="button" class="pad-btn" data-action="harness-swipe" data-dir="right">Deslizar dir.</button>
+                  <button type="button" class="pad-btn" data-action="harness-press" data-hkey="back">Voltar</button>
+                </div>
+              </article>
+
+              <article class="card">
+                <header class="section-heading">
+                  <h3>Inspetor de tela</h3>
+                  <span class="badge tabular" id="harness-nodes-count">0 elementos</span>
+                </header>
+                <label for="harness-node-filter" class="visually-hidden">Filtrar elementos na tela</label>
+                <div class="inline-input" style="margin-bottom:8px">
+                  <input id="harness-node-filter" type="search" placeholder="Filtrar texto ou ID">
+                </div>
+                <div class="model-catalog" id="harness-nodes-list" style="max-height:240px">
+                  <div class="empty-state">Clique em Ler tela UI para inspecionar e tocar em elementos</div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== 7. SISTEMA ===================== -->
+        <section class="page-view" id="page-system" data-view="system" aria-label="Sistema">
+          <header class="module-header">
+            <div class="module-header-main">
+              <img class="mac-icon module-icon" src="assets/icons/icon-system.png" alt="" width="40" height="40" decoding="async">
+              <div>
+                <h2>Sistema e preferências</h2>
+                <p class="subtle-text">Atalhos rápidos do Android, comportamento no Windows e tutorial inicial</p>
+              </div>
+            </div>
+            <div class="module-actions">
+              <button type="button" class="button secondary" data-action="open-tutorial">
+                <svg class="icon" aria-hidden="true"><use href="#i-help"/></svg>
+                <span>Reabrir tutorial</span>
+              </button>
+            </div>
+          </header>
+
+          <div class="segmented-tabs" data-tab-group="system" role="tablist" aria-label="Seções de Sistema">
+            <button type="button" class="seg-tab active" role="tab" aria-selected="true" data-subtab="geral">Atalhos &amp; Windows</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-subtab="contas">Contas &amp; Perfil</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-subtab="drivers">Drivers &amp; Base</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-subtab="comunidade">Comunidade</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-subtab="vendas">Vendas MDM (Beta)</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-subtab="emulador">Celular Virtual</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-subtab="mcp">Servidor MCP &amp; Terminal</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-subtab="sobre">Atualizações &amp; Sobre</button>
+          </div>
+
+          <div class="subtab-panel active" data-tab-group="system" data-subtab-panel="geral">
+          <div class="two-col-grid">
+            <article class="card">
+              <header class="section-heading">
+                <h3>Abrir no celular</h3>
+              </header>
+              <div class="quick-actions">
+                <button type="button" class="quick-action" data-action="open-settings"><span class="quick-icon"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg></span><span class="quick-copy"><strong>Configurações do Android</strong><small>Menu principal de ajustes</small></span><svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+                <button type="button" class="quick-action" data-action="open-wifi"><span class="quick-icon"><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg></span><span class="quick-copy"><strong>Redes Wi-Fi</strong><small>Gerenciar conexões sem fio</small></span><svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+                <button type="button" class="quick-action" data-action="open-bluetooth"><span class="quick-icon"><svg class="icon" aria-hidden="true"><use href="#i-bluetooth"/></svg></span><span class="quick-copy"><strong>Bluetooth</strong><small>Fones e acessórios pareados</small></span><svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+                <button type="button" class="quick-action" data-action="capture"><span class="quick-icon"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></span><span class="quick-copy"><strong>Capturar tela (PNG)</strong><small>Salva em Imagens\DroidDeck</small></span><svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+                <button type="button" class="quick-action pro-only" data-action="logcat"><span class="quick-icon"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg></span><span class="quick-copy"><strong>Visualizar logcat</strong><small>Últimos 300 eventos do sistema</small></span><svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+              </div>
+            </article>
+
+            <article class="card">
+              <header class="section-heading">
+                <h3>Comportamento no Windows</h3>
+              </header>
+              <div class="preferences-stack">
+                <label class="checkbox-row"><input id="start-with-windows" type="checkbox"><span>Iniciar com o Windows</span></label>
+                <label class="checkbox-row"><input id="auto-reconnect" type="checkbox"><span>Reconectar automaticamente se o cabo oscilar</span></label>
+                <label class="checkbox-row"><input id="persistent-watchdog" type="checkbox" checked><span>Monitoramento contínuo com auditoria periódica (60s)</span></label>
+                <label class="checkbox-row"><input id="lite-performance-mode" type="checkbox"><span>Modo Desempenho (reduz efeitos visuais em PCs modestos)</span></label>
+                <label class="checkbox-row"><input id="guided-coach-enabled" type="checkbox" checked><span>Dicas interativas leves para iniciantes</span></label>
+                <label class="checkbox-row pro-only"><input id="auto-mirror" type="checkbox"><span>Abrir espelhamento integrado ao conectar</span></label>
+                <label class="checkbox-row pro-only"><input id="keep-awake" type="checkbox"><span>Impedir suspensão do PC enquanto conectado</span></label>
+              </div>
+              <div class="mcp-handshake-bar" id="health-audit-bar" role="status" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+                <span id="health-audit-text">Auditoria periódica ativa (60s)</span>
+                <button type="button" class="button secondary compact" data-action="health-check-now">Auditar agora</button>
+              </div>
+
+              <label class="field-label" for="default-dns-select">DNS padrão do aparelho</label>
+              <div class="inline-input">
+                <select id="default-dns-select">
+                  <option value="auto">Automático (padrão da rede)</option>
+                  <option value="cloudflare">Cloudflare (1.1.1.1 · DNS privado)</option>
+                  <option value="google">Google (8.8.8.8 · DNS privado)</option>
+                  <option value="quad9">Quad9 (9.9.9.9 · DNS privado)</option>
+                </select>
+                <button type="button" class="button secondary compact" data-action="apply-default-dns">Aplicar DNS</button>
+              </div>
+              <div class="mode-card-note">
+                <strong>Modo atual:</strong> <span id="system-mode-summary">Modo Básico (interface simplificada)</span>. O Modo Pro é gratuito e exibe controles técnicos extras.
+              </div>
+            </article>
+          </div>
+          </div> <!-- /subtab geral -->
+
+          <div class="subtab-panel" data-tab-group="system" data-subtab-panel="contas">
+            <div class="two-col-grid">
+              <article class="card">
+                <header class="section-heading">
+                  <div>
+                    <h3>Conta &amp; Perfil do Usuário</h3>
+                    <p class="subtle-text">Seus dados locais aparecem nos Laudos de Saúde exportados e identificam sua bancada</p>
+                  </div>
+                  <span class="badge active-status" id="account-profile-badge">Perfil Local</span>
+                </header>
+                <div class="account-profile-head">
+                  <div class="account-avatar" id="account-avatar">DD</div>
+                  <div class="account-head-copy">
+                    <strong id="account-display-preview">Usuário DroidDeck</strong>
+                    <small id="account-email-preview">Nenhuma conta informada ainda</small>
+                  </div>
+                </div>
+                <label class="field-label" for="acc-display-name">Nome ou apelido</label>
+                <input id="acc-display-name" type="text" placeholder="Ex.: Alex Costa">
+                <label class="field-label" for="acc-email">E-mail principal</label>
+                <input id="acc-email" type="email" placeholder="usuario@exemplo.com">
+                <label class="field-label" for="acc-workshop">Nome da bancada / assistência (opcional)</label>
+                <input id="acc-workshop" type="text" placeholder="Ex.: Bancada Tech Mobile">
+
+                <div class="section-divider"></div>
+                <label class="field-label" for="acc-google-label">Conta Google / Drive (referência para backups)</label>
+                <div class="inline-input">
+                  <input id="acc-google-label" type="text" placeholder="Ex.: contato@exemplo.com">
+                  <button type="button" class="button secondary compact" data-action="choose-cloud-folder">Pasta Drive</button>
+                </div>
+                <label class="field-label" for="acc-github-repo">Conta / Repositório GitHub (auto-update)</label>
+                <input id="acc-github-repo" type="text" placeholder="usuario/droiddeck">
+
+                <div class="linked-account-strip">
+                  <div>
+                    <strong>Apple ID (App Store · 2FA oficial)</strong>
+                    <small id="acc-apple-status">Clique em Vincular para entrar com segurança via 2FA</small>
+                  </div>
+                  <button type="button" class="button secondary compact" data-action="store-apple-login">Vincular Apple ID</button>
+                </div>
+              </article>
+
+              <article class="card">
+                <header class="section-heading">
+                  <div>
+                    <h3>Perfis Prontos &amp; Melhores Funções</h3>
+                    <p class="subtle-text">Configure todo o aplicativo com 1 clique de acordo com o seu computador e objetivo</p>
+                  </div>
+                </header>
+                <div class="preset-grid">
+                  <button type="button" class="preset-card" data-action="apply-usage-preset" data-usage-preset="workbench">
+                    <strong>Bancada Técnica</strong>
+                    <small>Modo Pro, auditoria 60s, auto-reconexão e densidade compacta</small>
+                  </button>
+                  <button type="button" class="preset-card" data-action="apply-usage-preset" data-usage-preset="beginner">
+                    <strong>Iniciante / Doméstico</strong>
+                    <small>Modo Básico limpo, guia interativo, tooltips e backup diário</small>
+                  </button>
+                  <button type="button" class="preset-card" data-action="apply-usage-preset" data-usage-preset="modest">
+                    <strong>PC Modesto (DDR2/DDR3)</strong>
+                    <small>Zero blur, animações reduzidas e uso mínimo de RAM/CPU</small>
+                  </button>
+                </div>
+
+                <div class="preferences-stack" style="margin-top:12px">
+                  <label class="checkbox-row"><input id="tooltips-enabled-toggle" type="checkbox" checked><span>Mostrar explicação ao passar o mouse sobre botões e funções</span></label>
+                  <label class="checkbox-row"><input id="confirm-destructive-toggle" type="checkbox" checked><span>Pedir confirmação extra antes de ações que apagam dados</span></label>
+                </div>
+
+                <label class="field-label" for="ui-density-select">Densidade da interface</label>
+                <select id="ui-density-select">
+                  <option value="default">Padrão (espaçamento confortável)</option>
+                  <option value="compact">Compacta (mais itens por tela em 1020×740)</option>
+                </select>
+
+                <div class="inline-actions" style="margin-top:14px">
+                  <button type="button" class="button primary" data-action="save-account-settings">Salvar Conta e Preferências</button>
+                  <button type="button" class="button secondary compact" data-action="export-app-settings">Exportar JSON</button>
+                  <button type="button" class="button secondary compact" data-action="import-app-settings">Importar JSON</button>
+                  <button type="button" class="button ghost compact" data-action="reset-app-settings">Padrões</button>
+                </div>
+              </article>
+            </div>
+          </div> <!-- /subtab contas -->
+
+          <div class="subtab-panel" data-tab-group="system" data-subtab-panel="drivers">
+            <div class="two-col-grid">
+              <article class="card">
+                <header class="section-heading">
+                  <div>
+                    <h3>Baixar &amp; Instalar Drivers Direto (Sem Redirect)</h3>
+                    <p class="subtle-text">Baixa e instala drivers USB oficiais direto pelo DroidDeck (Google, Samsung, Apple, Zadig/WinUSB)</p>
+                  </div>
+                  <button type="button" class="button secondary compact" data-action="drivers-status">Atualizar</button>
+                </header>
+                <div class="progress-track hidden" id="drivers-dl-track"><div class="progress-bar" id="drivers-dl-bar"></div></div>
+                <div class="progress-meta hidden" id="drivers-dl-meta">
+                  <span id="drivers-dl-text">Preparando…</span>
+                  <button type="button" class="button ghost compact" data-action="drivers-cancel">Cancelar</button>
+                </div>
+                <div class="driver-catalog-list" id="drivers-catalog-list">
+                  <div class="empty-state">Clique em Atualizar ou abra esta aba para carregar o catálogo de drivers.</div>
+                </div>
+              </article>
+
+              <article class="card">
+                <header class="section-heading">
+                  <div>
+                    <h3>Drivers Baixados &amp; Instalados no Windows</h3>
+                    <p class="subtle-text" id="drivers-dir-label">Pasta local: Downloads\DroidDeck-Drivers</p>
+                  </div>
+                  <div class="inline-actions">
+                    <button type="button" class="button secondary compact" data-action="drivers-import">Importar Driver</button>
+                    <button type="button" class="button ghost compact" data-action="drivers-open-folder">Abrir Pasta</button>
+                  </div>
+                </header>
+                <h4 class="mini-section-title">Baixados no PC (prontos para instalar)</h4>
+                <div class="driver-downloaded-list" id="drivers-downloaded-list">
+                  <div class="empty-state">Nenhum driver baixado ainda.</div>
+                </div>
+                <h4 class="mini-section-title" style="margin-top:12px">Drivers USB de celular detectados no Windows</h4>
+                <div class="driver-installed-list" id="drivers-installed-list">
+                  <div class="empty-state">Consultando pnputil do Windows…</div>
+                </div>
+              </article>
+            </div>
+
+            <article class="card" style="margin-top:14px">
+              <header class="section-heading">
+                <div>
+                  <h3>Base de Dados Ultraleve — Aparelhos, Versões, Modos e Drivers</h3>
+                  <p class="subtle-text">Carregada sob demanda (0 KB na abertura). Pesquise marca, modelo, chipset ou modo para instalar o driver exato</p>
+                </div>
+                <span class="badge" id="devdb-count-badge">Pronta sob demanda</span>
+              </header>
+              <div class="inline-input" style="margin-bottom:10px">
+                <input id="devdb-search" type="search" placeholder="Filtrar por marca, modelo, chipset ou modo (ex.: Samsung, iPhone 16, MediaTek, Snapdragon, Fastboot, Odin)…">
+              </div>
+              <div class="devdb-list" id="devdb-list">
+                <div class="empty-state">Carregando base de aparelhos…</div>
+              </div>
+            </article>
+          </div> <!-- /subtab drivers -->
+
+          <div class="subtab-panel" data-tab-group="system" data-subtab-panel="comunidade">
+            <div class="two-col-grid">
+              <article class="card">
+                <header class="section-heading">
+                  <div>
+                    <h3>Mural de Soluções da Comunidade</h3>
+                    <p class="subtle-text">Guias práticos testados por usuários e técnicos — clique em qualquer solução para aplicar direto no app</p>
+                  </div>
+                  <span class="badge active-status" id="community-count-badge">6 soluções</span>
+                </header>
+                <div class="inline-input" style="margin-bottom:10px">
+                  <input id="community-search" type="search" placeholder="Buscar problema ou solução (ex.: iPhone, Samsung, Odin, Wi-Fi, DDR2)…">
+                  <select id="community-category-filter" style="max-width:170px">
+                    <option value="all">Todas categorias</option>
+                    <option value="Conexão USB">Conexão USB</option>
+                    <option value="Samsung / Odin">Samsung / Odin</option>
+                    <option value="iPhone / IPSW">iPhone / IPSW</option>
+                    <option value="Kernels / Fastboot">Kernels / Fastboot</option>
+                    <option value="Limpeza Segura">Limpeza Segura</option>
+                    <option value="Desempenho">Desempenho</option>
+                  </select>
+                </div>
+                <div class="community-list" id="community-list"></div>
+              </article>
+
+              <article class="card">
+                <header class="section-heading">
+                  <div>
+                    <h3>Ajudar Outros Usuários (Com Moderação)</h3>
+                    <p class="subtle-text">Compartilhe uma dica segura que funcionou para você. O moderador automático protege privacidade (bloqueia e-mails/telefones) e segurança.</p>
+                  </div>
+                </header>
+                <label class="field-label" for="community-new-title">Título curto do problema / solução</label>
+                <input id="community-new-title" type="text" placeholder="Ex.: Como reconhecer Motorola no Fastboot sem erro">
+                <label class="field-label" for="community-new-cat">Categoria</label>
+                <select id="community-new-cat">
+                  <option value="Conexão USB">Conexão USB</option>
+                  <option value="Samsung / Odin">Samsung / Odin</option>
+                  <option value="iPhone / IPSW">iPhone / IPSW</option>
+                  <option value="Kernels / Fastboot">Kernels / Fastboot</option>
+                  <option value="Limpeza Segura">Limpeza Segura</option>
+                  <option value="Desempenho">Desempenho</option>
+                </select>
+                <label class="field-label" for="community-new-steps">Passo a passo simples</label>
+                <textarea id="community-new-steps" rows="4" placeholder="Explique em passos diretos o que resolveu (sem incluir dados pessoais, telefones ou senhas)…"></textarea>
+                <div class="inline-actions" style="margin-top:10px">
+                  <button type="button" class="button primary" id="btn-community-publish">Publicar Solução</button>
+                  <button type="button" class="button secondary compact" id="btn-community-export">Exportar Pacote (.json)</button>
+                </div>
+                <div class="community-mod-status" id="community-mod-status" role="status" aria-live="polite"></div>
+              </article>
+            </div>
+          </div> <!-- /subtab comunidade -->
+
+          <div class="subtab-panel" data-tab-group="system" data-subtab-panel="vendas">
+            <div class="two-col-grid">
+              <article class="card">
+                <header class="section-heading">
+                  <div>
+                    <h3>Gestão de Vendas Parceladas &amp; Bloqueio Real MDM (Beta)</h3>
+                    <p class="subtle-text">Usa API oficial Android Enterprise (Device Owner + LockTask Kiosk) integrada ao DroidDeck Android APK — funciona em Samsung, Motorola, Xiaomi e Android 8–15</p>
+                  </div>
+                  <span class="badge active-status">MDM Real · Beta</span>
+                </header>
+                <div class="mode-card-note" style="margin-top:0;margin-bottom:10px">
+                  <strong>Transparência &amp; Samsung Knox:</strong> o bloqueio <strong>Android Enterprise Device Owner</strong> aqui funciona de verdade em aparelhos novos/formatados sem conta Google, com ciência do comprador no contrato. Já o <em>Samsung Knox Guard / KME</em> exige conta corporativa aprovada diretamente no portal oficial da Samsung.
+                </div>
+                <div class="inline-actions" style="margin-bottom:10px">
+                  <button type="button" class="button secondary compact" data-action="finance-check-mdm">1. Verificar Prontidão MDM</button>
+                  <button type="button" class="button primary compact" data-action="finance-provision-mdm">2. Provisionar MDM Real (Device Owner)</button>
+                  <button type="button" class="button danger-outline compact" data-action="finance-lock-real">3. Bloquear (Kiosk Real)</button>
+                  <button type="button" class="button secondary compact" data-action="finance-unlock-real">4. Desbloquear</button>
+                  <button type="button" class="button ghost compact" data-action="finance-payoff-release">5. Quitar &amp; Liberar MDM</button>
+                </div>
+                <p class="subtle-text" id="finance-mdm-status-text" style="margin-bottom:10px">Conecte um Android via USB para verificar ou provisionar o gerenciamento oficial Android Enterprise.</p>
+
+                <label class="field-label" for="fin-customer">Nome do cliente / comprador</label>
+                <input id="fin-customer" type="text" placeholder="Ex.: Cliente Exemplo">
+                <div class="inline-input">
+                  <input id="fin-store" type="text" placeholder="Nome da loja / assistência">
+                  <input id="fin-contact" type="text" placeholder="Telefone de suporte da loja">
+                </div>
+                <div class="inline-input" style="margin-top:6px">
+                  <input id="fin-installments" type="number" min="1" max="60" value="10" aria-label="Total de parcelas">
+                  <input id="fin-due" type="text" placeholder="Próximo vencimento (ex.: 15/01/2027)">
+                  <button type="button" class="button primary compact" data-action="finance-save">Registrar Venda</button>
+                </div>
+              </article>
+
+              <article class="card">
+                <header class="section-heading">
+                  <div>
+                    <h3>Aparelhos Vendidos Parcelados</h3>
+                    <p class="subtle-text">Controle de parcelas, envio de lembrete transparente, bloqueio contratual real e quitação definitiva</p>
+                  </div>
+                  <button type="button" class="button ghost compact" data-action="finance-list">Atualizar</button>
+                </header>
+                <div class="driver-catalog-list" id="finance-devices-list" style="max-height:360px">
+                  <div class="empty-state">Nenhuma venda parcelada registrada ainda.</div>
+                </div>
+              </article>
+            </div>
+          </div> <!-- /subtab vendas -->
+
+          <div class="subtab-panel" data-tab-group="system" data-subtab-panel="emulador">
+          <article class="card">
+            <header class="section-heading">
+              <div>
+                <h3>Celular Virtual (Emulador Android Leve)</h3>
+                <p class="subtle-text">Inicie um Android virtual direto pelo DroidDeck como se fosse um aparelho USB físico — otimizado para baixo consumo</p>
+              </div>
+              <span class="badge" id="emu-state-badge">Verificando AVDs</span>
+            </header>
+            <div class="inline-input">
+              <label for="emu-avd-select" class="visually-hidden">Aparelho virtual</label>
+              <select id="emu-avd-select">
+                <option value="Small_Phone">Small_Phone (Android 15)</option>
+              </select>
+              <button type="button" class="button primary compact" data-action="emu-start">Abrir Emulador Leve</button>
+              <button type="button" class="button secondary compact" data-action="emu-stop">Parar Emulador</button>
+              <button type="button" class="button ghost compact" data-action="emu-list">Atualizar AVDs</button>
+            </div>
+            <label class="checkbox-row" style="margin-top:8px"><input id="emu-lite-check" type="checkbox" checked><span>Modo Econômico (1 GB RAM, 2 núcleos, sem áudio/animação)</span></label>
+            <p class="subtle-text" id="emu-status-text" style="margin-top:6px">Pronto para iniciar emulador local via Android SDK.</p>
+          </article>
+          </div>
+
+          <div class="subtab-panel" data-tab-group="system" data-subtab-panel="mcp">
+          <article class="card mcp-card">
+            <header class="section-heading">
+              <div>
+                <h3>Servidor MCP para IAs locais</h3>
+                <p class="subtle-text">Conecte Claude Code, Gemini CLI, Codex CLI ou Cursor para ler, criar e editar arquivos diretamente no celular ou pelo app</p>
+              </div>
+              <span class="badge active-status" id="mcp-bridge-badge">Ponte local ativa</span>
+            </header>
+
+            <div class="btn-row" style="margin-top:0">
+              <button type="button" class="button primary compact" data-action="mcp-copy-snippet" data-kind="json">
+                <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                <span>Copiar JSON MCP</span>
+              </button>
+              <button type="button" class="button secondary compact" data-action="mcp-copy-snippet" data-kind="claude">
+                <svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>
+                <span>Copiar comando Claude Code</span>
+              </button>
+              <button type="button" class="button secondary compact" data-action="mcp-test-handshake" id="btn-mcp-test">
+                <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+                <span>Testar handshake MCP</span>
+              </button>
+              <button type="button" class="button secondary compact pro-only" data-action="mcp-copy-snippet" data-kind="codex">Copiar TOML Codex CLI</button>
+              <button type="button" class="button secondary compact pro-only" data-action="mcp-copy-snippet" data-kind="path">Copiar caminho do binário</button>
+            </div>
+
+            <div class="mcp-handshake-bar hidden" id="mcp-handshake-status" role="status"></div>
+
+            <div class="pro-inline-box pro-only">
+              <div class="mcp-meta-row">
+                <span class="muted-text">IP local direto:</span>
+                <code class="mono" id="mcp-local-ip">—</code>
+                <span class="muted-text" style="margin-left:10px">Executável stdio:</span>
+                <code class="mono" id="mcp-exe-path">DroidDeck.Mcp.exe</code>
+              </div>
+              <pre class="mcp-code-preview mono" id="mcp-json-preview"></pre>
+              <p class="subtle-text">Ferramentas expostas: leitura, escrita, edição cirúrgica, busca e transferência no Android (<code>android_*</code>), automação de tela (<code>android_ui_*</code>), controle do app (<code>droiddeck_app_control</code>) e arquivos locais (<code>droiddeck_local_files</code>).</p>
+            </div>
+          </article>
+
+          <div class="pro-section pro-only">
+            <article class="card">
+              <header class="section-heading">
+                <h3>Terminal ADB</h3>
+                <span class="badge warning-status">Confirmação exigida</span>
+              </header>
+              <p class="subtle-text">Comandos executam com as permissões do ADB (Ctrl+Enter envia).</p>
+              <label for="shell-command" class="visually-hidden">Comando ADB shell</label>
+              <textarea id="shell-command" class="mono" rows="3" spellcheck="false" placeholder="getprop ro.product.model"></textarea>
+              <div class="btn-row">
+                <button type="button" class="button danger" data-action="run-shell"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>Executar comando</button>
+              </div>
+              <pre class="terminal-output mono" id="shell-output">A saída do comando aparecerá aqui</pre>
+            </article>
+
+            <article class="danger-strip">
+              <div class="danger-copy">
+                <span class="danger-icon"><svg class="icon" aria-hidden="true"><use href="#i-power"/></svg></span>
+                <div>
+                  <strong>Reiniciar aparelho</strong>
+                  <p>O aparelho reinicia após confirmação e reconecta assim que ligar.</p>
+                </div>
+              </div>
+              <button type="button" class="button danger" data-action="reboot"><svg class="icon" aria-hidden="true"><use href="#i-power"/></svg>Reiniciar</button>
+            </article>
+          </div>
+          </div>
+
+          <div class="subtab-panel" data-tab-group="system" data-subtab-panel="sobre">
+            <article class="card">
+              <header class="section-heading">
+                <div>
+                  <h3>Atualização Automática do DroidDeck</h3>
+                  <p class="subtle-text">Verifica novas versões (Downloads local ou GitHub Releases) e aplica silenciosamente sem reinstalação manual</p>
+                </div>
+                <span class="badge active-status" id="update-state-badge">v2.9.0 instalada</span>
+              </header>
+              <p class="subtle-text" id="update-release-notes">Você está na versão 2.9.0. Clique em Verificar atualizações para checar novos pacotes.</p>
+              <div class="progress-track hidden" id="update-dl-track"><div class="progress-bar" id="update-dl-bar"></div></div>
+              <div class="btn-row">
+                <button type="button" class="button primary compact" data-action="update-check">Verificar atualizações</button>
+                <button type="button" class="button secondary compact hidden" id="btn-update-download" data-action="update-download">Baixar atualização</button>
+                <button type="button" class="button primary compact hidden" id="btn-update-install" data-action="update-install">Aplicar e reiniciar agora</button>
+              </div>
+              <label class="checkbox-row" style="margin-top:12px"><input id="auto-check-updates" type="checkbox" checked><span>Verificar atualizações automaticamente ao abrir o app</span></label>
+              <label class="field-label" for="update-feed-url">URL opcional de releases (GitHub API / manifesto HTTPS)</label>
+              <div class="inline-input">
+                <input id="update-feed-url" type="url" placeholder="https://api.github.com/repos/usuario/droiddeck/releases/latest">
+                <button type="button" class="button secondary compact" data-action="save-update-settings">Salvar</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== KERNELS PERSONALIZADOS, BOOTLOADER & ROOT ==================== -->
+        <section class="page-view" id="page-kernels" data-view="kernels" aria-label="Kernels, Bootloader e Root oficial">
+          <header class="module-header">
+            <div class="module-header-main">
+              <img class="mac-icon module-icon" src="assets/icons/icon-kernels.png" alt="" width="40" height="40" decoding="async">
+              <div>
+                <h2>Kernels Personalizados, Bootloader &amp; Root</h2>
+                <p class="subtle-text">Diagnóstico de kernel/GKI, desbloqueio oficial de bootloader (Fastboot) e root oficial por patch (Magisk / KernelSU)</p>
+              </div>
+            </div>
+            <div class="module-actions">
+              <button type="button" class="button primary" data-action="kernel-probe">Ler kernel e bootloader</button>
+              <button type="button" class="button secondary" data-action="kernel-reboot-bootloader">Fastboot</button>
+              <button type="button" class="button secondary" data-action="kernel-reboot-recovery">Recovery</button>
+              <button type="button" class="button secondary" data-action="kernel-fastboot-reboot">Reiniciar</button>
+            </div>
+          </header>
+
+          <div class="segmented-tabs" data-tab-group="kernels" role="tablist" aria-label="Seções de Kernels e Root">
+            <button type="button" class="seg-tab active" role="tab" aria-selected="true" data-subtab="diagnostico">Diagnóstico &amp; Modos</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-subtab="bootloader">Bootloader &amp; Root</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-subtab="instalar">Instalar Kernel &amp; Log</button>
+          </div>
+
+          <div class="subtab-panel active" data-tab-group="kernels" data-subtab-panel="diagnostico">
+            <article class="card">
+              <header class="section-heading">
+                <h3>Diagnóstico atual do Kernel e Bootloader</h3>
+                <span class="badge" id="kernel-mode-badge">Aguardando leitura</span>
+              </header>
+              <dl class="spec-table" id="kernel-specs-table">
+                <div class="spec-row"><dt>Kernel (uname -r)</dt><dd class="mono" id="k-release">—</dd></div>
+                <div class="spec-row"><dt>GKI / Arquitetura</dt><dd class="mono" id="k-gki-arch">—</dd></div>
+                <div class="spec-row"><dt>Slot A/B</dt><dd class="mono" id="k-slot">—</dd></div>
+                <div class="spec-row"><dt>Bootloader</dt><dd id="k-bootloader">—</dd></div>
+                <div class="spec-row"><dt>Status de Root</dt><dd id="k-root-status">—</dd></div>
+                <div class="spec-row"><dt>Partição recomendada (Root)</dt><dd class="mono" id="k-root-part">boot / init_boot</dd></div>
+              </dl>
+              <p class="subtle-text" id="k-brand-policy" style="margin-top:10px">Conecte um Android em modo ADB ou Fastboot e clique em Ler kernel e bootloader.</p>
+            </article>
+          </div>
+
+          <div class="subtab-panel" data-tab-group="kernels" data-subtab-panel="bootloader">
+            <div class="two-col-grid">
+              <article class="card">
+                <header class="section-heading">
+                  <h3>1. Desbloqueio oficial de Bootloader</h3>
+                  <span class="badge warning-status">Apaga dados</span>
+                </header>
+                <p class="subtle-text">Requer <strong>Desbloqueio de OEM</strong> ativado pelo dono nas Opções do Desenvolvedor e confirmação física na tela. Sem exploits.</p>
+                <label class="field-label" for="kernel-oem-key">Chave OEM oficial (opcional — ex.: portal Motorola)</label>
+                <div class="inline-input">
+                  <input id="kernel-oem-key" type="text" class="mono" placeholder="Deixe vazio para Pixel/OnePlus/padrão Fastboot">
+                  <button type="button" class="button secondary compact" data-action="kernel-get-unlock-data">Obter Unlock Data</button>
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="button danger" data-action="kernel-unlock-bootloader">Desbloquear Bootloader (Oficial)</button>
+                  <button type="button" class="button secondary pro-only" data-action="kernel-lock-bootloader">Rebloquear Bootloader</button>
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="button ghost compact" data-action="kernel-open-url" data-target="motorola">Portal Motorola</button>
+                  <button type="button" class="button ghost compact" data-action="kernel-open-url" data-target="xiaomi">Portal Xiaomi</button>
+                  <button type="button" class="button ghost compact" data-action="kernel-open-url" data-target="aosp">Guia AOSP Oficial</button>
+                </div>
+              </article>
+
+              <article class="card">
+                <header class="section-heading">
+                  <h3>2. Root oficial (Magisk / KernelSU)</h3>
+                  <span class="badge active-status">Patch de imagem</span>
+                </header>
+                <p class="subtle-text">Fluxo oficial: instale o Magisk ou KernelSU Manager no aparelho, patcheie a imagem <code>boot.img</code> ou <code>init_boot.img</code> da ROM original, puxe-a abaixo e grave via Fastboot.</p>
+                <div class="btn-row">
+                  <button type="button" class="button primary" data-action="kernel-pull-patched">Puxar imagem patcheada do celular</button>
+                  <button type="button" class="button secondary" data-action="kernel-open-url" data-target="magisk">Baixar Magisk oficial</button>
+                  <button type="button" class="button secondary" data-action="kernel-open-url" data-target="kernelsu">Baixar KernelSU oficial</button>
+                </div>
+                <div class="mcp-handshake-bar hidden" id="k-patched-path-bar"></div>
+              </article>
+            </div>
+          </div>
+
+          <div class="subtab-panel" data-tab-group="kernels" data-subtab-panel="instalar">
+            <article class="card">
+              <header class="section-heading">
+                <h3>3. Instalar Kernel Personalizado (.img ou AnyKernel3 .zip)</h3>
+                <button type="button" class="button ghost compact" data-action="kernel-open-url" data-target="gki">Builds GKI oficiais Google</button>
+              </header>
+              <p class="subtle-text">Use <strong>Testar sem gravar</strong> primeiro para validar o kernel na RAM. Para gravar permanentemente, selecione a partição em Modo Fastboot ou envie um pacote AnyKernel3 via ADB Sideload no Recovery.</p>
+              <div class="inline-input" style="margin-top:8px">
+                <label for="kernel-partition-select" class="visually-hidden">Partição</label>
+                <select id="kernel-partition-select" style="max-width:210px">
+                  <option value="boot">boot (Kernel / Root legado)</option>
+                  <option value="init_boot">init_boot (Root Android 13+ GKI)</option>
+                  <option value="vendor_boot">vendor_boot (Ramdisk / módulos)</option>
+                  <option value="dtbo">dtbo (Device Tree)</option>
+                  <option value="vbmeta">vbmeta (Pro — AVB)</option>
+                </select>
+                <button type="button" class="button secondary" data-action="kernel-boot-temp">Testar sem gravar (fastboot boot)</button>
+                <button type="button" class="button primary" data-action="kernel-flash-img">Gravar imagem (.img)</button>
+                <button type="button" class="button secondary" data-action="kernel-sideload-zip">Instalar AnyKernel3 (.zip)</button>
+              </div>
+
+              <div class="pro-inline-box pro-only">
+                <div class="preferences-stack" style="margin-bottom:8px">
+                  <label class="checkbox-row"><input id="kernel-all-slots" type="checkbox"><span>Gravar em ambos os slots (--slot=all)</span></label>
+                  <label class="checkbox-row"><input id="kernel-disable-verity" type="checkbox"><span>Ao gravar vbmeta, aplicar --disable-verity --disable-verification</span></label>
+                </div>
+                <div class="btn-row" style="margin-top:0">
+                  <button type="button" class="button secondary compact" data-action="kernel-set-slot" data-slot="a">Ativar Slot A</button>
+                  <button type="button" class="button secondary compact" data-action="kernel-set-slot" data-slot="b">Ativar Slot B</button>
+                </div>
+              </div>
+
+              <pre class="terminal-output mono" id="kernel-log-output" style="margin-top:12px">Registro do Fastboot / ADB Sideload aparecerá aqui</pre>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== FLASH & FIRMWARE (ANDROID ODIN + IPHONE IPSW.ME) ==================== -->
+        <section class="page-view" id="page-flash" data-view="flash" aria-label="Flash e Firmware oficial Android e iPhone">
+          <header class="module-header">
+            <div class="module-header-main">
+              <img class="mac-icon module-icon" src="assets/icons/icon-flash.png" alt="" width="40" height="40" decoding="async">
+              <div>
+                <h2>Flash &amp; Firmware</h2>
+                <p class="subtle-text">Escolha o fabricante e atualize ou recupere o sistema oficial (Odin4, Fastboot ou Smart Flash IPSW.me)</p>
+              </div>
+            </div>
+            <div class="module-actions">
+              <button type="button" class="button secondary" data-action="odin-status">Verificar Porta / ID:COM</button>
+              <button type="button" class="button secondary" data-action="odin-reboot-download">Download Mode</button>
+              <button type="button" class="button secondary" data-action="kernel-reboot-bootloader">Fastboot</button>
+            </div>
+          </header>
+
+          <div class="segmented-tabs" data-tab-group="flash" role="tablist" aria-label="Plataforma de Flash">
+            <button type="button" class="seg-tab active" role="tab" aria-selected="true" data-subtab="android">Android · Odin / Fastboot</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-subtab="iphone">iPhone · Smart Flash IPSW.me</button>
+          </div>
+
+          <div class="subtab-panel active" data-tab-group="flash" data-subtab-panel="android">
+            <div class="brand-flash-selector" id="flash-brand-grid" role="group" aria-label="Escolha o fabricante do aparelho">
+              <button type="button" class="brand-tile active" data-flash-brand="samsung" aria-pressed="true">
+                <svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#1428A0"/><text x="20" y="24" text-anchor="middle" fill="#fff" font-family="Segoe UI,sans-serif" font-size="9" font-weight="800" letter-spacing="0.4">SAMSUNG</text></svg>
+                <span><strong>Samsung</strong><small>Download Mode · Odin</small></span>
+              </button>
+              <button type="button" class="brand-tile" data-flash-brand="xiaomi" aria-pressed="false">
+                <svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#FF6900"/><path d="M10 27V14h11c2.2 0 4 1.6 4 4v9h-3.4v-8.2c0-.9-.6-1.4-1.5-1.4H13.4V27H10zm6.2 0v-6.8h3.4V27h-3.4zm11.4 0V14H31v13h-3.4z" fill="#fff"/></svg>
+                <span><strong>Xiaomi / POCO</strong><small>Fastboot · Mi Flash</small></span>
+              </button>
+              <button type="button" class="brand-tile" data-flash-brand="motorola" aria-pressed="false">
+                <svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#001428"/><circle cx="20" cy="20" r="13" fill="none" stroke="#fff" stroke-width="2"/><path d="M13 27l4.2-13.5L20 21l2.8-7.5L27 27h-2.6l-2.1-7.4L20 24.5l-2.3-4.9L15.6 27H13z" fill="#fff"/></svg>
+                <span><strong>Motorola</strong><small>Fastboot · Rescue</small></span>
+              </button>
+              <button type="button" class="brand-tile" data-flash-brand="apple" aria-pressed="false">
+                <svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#1D1D1F"/><path d="M24.6 20.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-2-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.2-.9-1.6 0-3.2 1-4 2.5-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3.1 2.4 1.2 0 1.7-.8 3.2-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-3.7zm-2.4-7.4c.7-.8 1.1-2 1-3.2-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.5 2.9-1.3z" fill="#fff"/></svg>
+                <span><strong>Apple iPhone</strong><small>IPSW.me · Oficial</small></span>
+              </button>
+              <button type="button" class="brand-tile" data-flash-brand="generic" aria-pressed="false">
+                <svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#1A73E8"/><path d="M13 22a7 7 0 0 1 14 0v5H13v-5zm3-8l-1.5-2.6m9.5 2.6l1.5-2.6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="17.5" cy="19.5" r="1.2" fill="#fff"/><circle cx="22.5" cy="19.5" r="1.2" fill="#fff"/></svg>
+                <span><strong>Pixel / Outros</strong><small>Fastboot AOSP</small></span>
+              </button>
+            </div>
+            <p class="subtle-text" id="flash-brand-hint" style="margin:-4px 0 2px">Samsung selecionado: use Download Mode com arquivos BL, AP, CP e CSC (.tar / .tar.md5) via odin4.</p>
+
+            <div class="odin-top-strip">
+              <div class="odin-status-box" id="odin-result-box">IDLE</div>
+              <div class="odin-com-box">
+                <span class="muted-text">ID:COM / Porta USB</span>
+                <strong class="mono" id="odin-com-port">Aguardando Download Mode / Fastboot</strong>
+                <div class="progress-track" style="margin-top:6px"><div class="progress-bar" id="odin-progress-bar" style="width:0%"></div></div>
+              </div>
+            </div>
+
+            <div class="csc-alert-banner hidden" id="odin-csc-banner" role="status">
+              <span id="odin-csc-banner-text"></span>
+              <div class="btn-row" style="margin-top:0">
+                <button type="button" class="button secondary compact hidden" id="btn-switch-home-csc" data-action="odin-switch-csc" data-mode="home_csc">Usar HOME_CSC (manter dados)</button>
+                <button type="button" class="button danger-outline compact hidden" id="btn-switch-wipe-csc" data-action="odin-switch-csc" data-mode="csc">Usar CSC (limpar dados)</button>
+              </div>
+            </div>
+
+            <div class="two-col-grid">
+              <article class="card">
+                <header class="section-heading">
+                  <h3>Log &amp; Opções (Odin)</h3>
+                  <span class="badge" id="odin-engine-badge">Fastboot / Odin4</span>
+                </header>
+                <div class="preferences-stack" style="margin-bottom:10px">
+                  <label class="checkbox-row"><input id="odin-auto-reboot" type="checkbox" checked><span>Auto Reboot (reiniciar ao finalizar)</span></label>
+                  <label class="checkbox-row"><input id="odin-f-reset" type="checkbox" checked><span>F. Reset Time</span></label>
+                </div>
+                <pre class="terminal-output mono" id="odin-log-output" style="min-height:170px">&lt;OSM&gt; DroidDeck Odin Flash pronto. Conecte o aparelho em Download Mode (Samsung) ou Fastboot.</pre>
+              </article>
+
+              <article class="card">
+                <header class="section-heading">
+                  <h3>Files [Download] — Slots de Firmware</h3>
+                  <div class="btn-row" style="margin-top:0">
+                    <button type="button" class="button secondary compact" data-action="odin-scan-folder">Detectar pasta ROM</button>
+                    <button type="button" class="button ghost compact" data-action="odin-reset-slots">Reset</button>
+                  </div>
+                </header>
+                <div class="odin-slots">
+                  <div class="odin-slot-row">
+                    <input type="checkbox" id="odin-chk-bl" aria-label="Ativar BL">
+                    <button type="button" class="button secondary compact odin-slot-btn" data-action="odin-pick-slot" data-slot="BL">BL</button>
+                    <input type="text" id="odin-path-bl" class="mono" aria-label="Arquivo do slot BL" placeholder="Bootloader (.tar.md5 / .img)" readonly>
+                  </div>
+                  <div class="odin-slot-row">
+                    <input type="checkbox" id="odin-chk-ap" aria-label="Ativar AP">
+                    <button type="button" class="button secondary compact odin-slot-btn" data-action="odin-pick-slot" data-slot="AP">AP</button>
+                    <input type="text" id="odin-path-ap" class="mono" aria-label="Arquivo do slot AP" placeholder="Sistema / AP / ROM (.tar.md5 / .img / .zip)" readonly>
+                  </div>
+                  <div class="odin-slot-row">
+                    <input type="checkbox" id="odin-chk-cp" aria-label="Ativar CP">
+                    <button type="button" class="button secondary compact odin-slot-btn" data-action="odin-pick-slot" data-slot="CP">CP</button>
+                    <input type="text" id="odin-path-cp" class="mono" aria-label="Arquivo do slot CP" placeholder="Modem / Radio (.tar.md5 / .img)" readonly>
+                  </div>
+                  <div class="odin-slot-row">
+                    <input type="checkbox" id="odin-chk-csc" aria-label="Ativar CSC">
+                    <button type="button" class="button secondary compact odin-slot-btn" data-action="odin-pick-slot" data-slot="CSC">CSC</button>
+                    <input type="text" id="odin-path-csc" class="mono" aria-label="Arquivo do slot CSC" placeholder="Região / HOME_CSC (.tar.md5 / .img)" readonly>
+                  </div>
+                  <div class="odin-slot-row">
+                    <input type="checkbox" id="odin-chk-userdata" aria-label="Ativar USERDATA">
+                    <button type="button" class="button secondary compact odin-slot-btn" data-action="odin-pick-slot" data-slot="USERDATA">USERDATA</button>
+                    <input type="text" id="odin-path-userdata" class="mono" aria-label="Arquivo do slot USERDATA" placeholder="Opcional — Userdata (.tar.md5 / .img)" readonly>
+                  </div>
+                </div>
+                <div class="btn-row" style="margin-top:12px">
+                  <button type="button" class="button primary" data-action="odin-start" style="flex:1">Start (Iniciar Flash)</button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- SUB-ABA IPHONE IPSW.ME (UNIFICADO DENTRO DE FLASH & FIRMWARE) -->
+          <div class="subtab-panel" data-tab-group="flash" data-subtab-panel="iphone">
+            <article class="card ipsw-card" id="ipsw-smart-flash-card">
+              <header class="section-heading">
+                <div>
+                  <h3>Smart Flash · Firmwares oficiais Apple (IPSW.me)</h3>
+                  <p class="subtle-text">Baixe firmwares oficiais diretamente dos servidores Apple e atualize ou restaure seu iPhone com segurança</p>
+                </div>
+                <span class="badge active-status">IPSW.me Oficial</span>
+              </header>
+
+              <div class="inline-input" style="margin-bottom:12px">
+                <label for="ipsw-model-select" class="visually-hidden">Selecionar modelo de iPhone</label>
+                <select id="ipsw-model-select" style="max-width:290px">
+                  <option value="iPhone13,2">iPhone 12 (iPhone13,2)</option>
+                </select>
+                <button type="button" class="button primary compact" data-action="ipsw-load-catalog">Carregar versões iOS</button>
+                <button type="button" class="button secondary compact" data-action="ios-ipsw-update">Atualizar (.ipsw local)</button>
+                <button type="button" class="button danger-outline compact" data-action="ios-ipsw-restore">Restaurar (.ipsw local)</button>
+              </div>
+
+              <div class="progress-track hidden" id="ipsw-dl-track"><div class="progress-bar" id="ipsw-dl-bar"></div></div>
+              <div class="progress-meta hidden" id="ipsw-dl-meta">
+                <span id="ipsw-dl-text">Preparando download…</span>
+                <button type="button" class="text-button" data-action="ipsw-cancel-download">Cancelar</button>
+              </div>
+
+              <div class="model-catalog" id="ipsw-firmware-list" style="max-height:320px">
+                <div class="empty-state">Clique em Carregar versões iOS para consultar todos os firmwares oficiais assinados pela Apple</div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- RODAPÉ COM MONITOR DE PORTAS AO VIVO -->
+      <footer class="workspace-footer">
+        <div class="port-monitor" role="status" aria-live="polite" aria-label="Monitor de portas ao vivo" title="Clique para atualizar portas USB/ADB/Fastboot">
+          <button type="button" class="port-pill" id="port-adb" data-action="ports-refresh">ADB: —</button>
+          <button type="button" class="port-pill" id="port-fastboot" data-action="ports-refresh" data-fastboot="true">Fastboot: —</button>
+          <button type="button" class="port-pill" id="port-download" data-action="ports-refresh">Download: —</button>
+          <button type="button" class="port-pill" id="port-ios" data-action="ports-refresh">iOS: —</button>
+        </div>
+        <div class="footer-right">
+          <button type="button" class="version-pill" id="footer-version-pill" data-page="system" data-open-subtab="sobre">DroidDeck 2.9.0</button>
+          <span id="footer-mode-label">Modo Básico</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ===================== TUTORIAL INTERATIVO (NATIVE DIALOG) ===================== -->
+  <dialog id="onboarding-dialog" class="onboarding-dialog" aria-labelledby="onboarding-title">
+    <div class="onboarding-card">
+      <header class="onboarding-head">
+        <div class="onboarding-brand">
+          <img class="mac-icon" src="assets/icons/icon-app.png" alt="" width="28" height="28" decoding="async">
+          <span class="step-counter tabular" id="onboarding-step-label">Passo 1 de 3</span>
+        </div>
+        <button type="button" class="button secondary compact" id="onboarding-skip" data-action="onboarding-skip">Pular</button>
+      </header>
+
+      <div class="onboarding-progress" aria-hidden="true">
+        <div class="onboarding-progress-fill" id="onboarding-progress-fill"></div>
+      </div>
+
+      <!-- Passo 1 -->
+      <div class="onboarding-step" data-step="1">
+        <h1 id="onboarding-title" tabindex="-1">DroidDeck — seu celular Android ou iPhone no PC</h1>
+        <p class="onboarding-lead">Use a tela e o teclado do computador no Android, copie arquivos, salve cópias de segurança ou gerencie e atualize seu iPhone via cabo USB.</p>
+        <div class="onboarding-status-box">
+          <span class="status-dot" id="onb-status-dot" aria-hidden="true"></span>
+          <div>
+            <strong id="onb-status-title">Verificando se há um celular conectado…</strong>
+            <p id="onb-status-desc">Conecte seu Android ou iPhone via cabo USB agora ou continue para conectar depois.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Passo 2 -->
+      <div class="onboarding-step hidden" data-step="2">
+        <h2 class="onboarding-h2" tabindex="-1">Como conectar seu celular</h2>
+        <p class="onboarding-lead" id="onb-task-desc">Siga o passo correspondente ao seu aparelho e clique em Verificar conexão.</p>
+
+        <ol class="onboarding-checklist" id="onb-usb-steps">
+          <li><strong>No Android:</strong> abra Configurações → Sobre o telefone → toque 7 vezes em <em>Número da compilação</em>, ative <strong>Depuração USB</strong> e toque em <strong>Permitir</strong> ao plugar o cabo.</li>
+          <li><strong>No iPhone:</strong> plugue o cabo USB, desbloqueie a tela, toque em <strong>Confiar neste computador</strong> e digite sua senha (ou conecte em Recovery/DFU para atualizar).</li>
+        </ol>
+
+        <div class="onboarding-action-box">
+          <button type="button" class="button primary" id="onb-primary-task" data-action="onboarding-try-task">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+            <span id="onb-primary-task-label">Verificar conexão agora</span>
+          </button>
+          <span class="hint-inline" id="onb-task-feedback" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <!-- Passo 3 -->
+      <div class="onboarding-step hidden" data-step="3">
+        <h2 class="onboarding-h2" tabindex="-1">Simples no dia a dia, completo quando precisar</h2>
+        <p class="onboarding-lead">O <strong>Modo Básico</strong> mantém cada painel limpo com as ações principais.</p>
+        <div class="onboarding-pro-note">
+          <strong>Modo Pro (gratuito):</strong> quando precisar de ADB via Wi-Fi, Terminal ADB, parâmetros do scrcpy, segunda cópia na nuvem ou inspetor de tela, ative a chave <strong>Modo Pro</strong> no topo. Não é obrigatório ativar agora.
+        </div>
+        <p class="subtle-text">Reabra este guia quando quiser em <strong>Ajuda e tutorial</strong> na barra lateral.</p>
+      </div>
+
+      <footer class="onboarding-foot">
+        <button type="button" class="button secondary hidden" id="onboarding-prev" data-action="onboarding-prev">Voltar</button>
+        <div class="onboarding-foot-right">
+          <button type="button" class="button primary" id="onboarding-next" data-action="onboarding-next" autofocus>Avançar</button>
+          <button type="button" class="button primary hidden" id="onboarding-finish" data-action="onboarding-finish">Concluir e abrir Dispositivo</button>
+        </div>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Guia Inteligente Leve (PCs modestos DDR2/DDR3, 0% GPU) -->
+  <aside class="guided-coach-card hidden" id="guided-coach-card" aria-live="polite" aria-label="Guia rápido">
+    <div class="coach-head">
+      <strong id="coach-title">Dica rápida</strong>
+      <button type="button" class="text-button" id="coach-dismiss" aria-label="Fechar dica">Entendi</button>
+    </div>
+    <p id="coach-message"></p>
+    <div class="coach-foot">
+      <button type="button" class="button primary compact" id="coach-cta">Mostrar onde clicar</button>
+      <button type="button" class="text-button muted-btn" id="coach-disable">Desligar guia</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="device-icons.js"></script>
+  <script src="guided-coach.js"></script>
+  <script src="tooltips.js"></script>
+  <script src="debloat-intel.js"></script>
+  <script src="command-palette.js"></script>
+  <script src="community.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

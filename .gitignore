@@ -1,0 +1,31 @@
+# Compilação .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.pdb
+*.cache
+
+# Pastas de empacotamento e releases locais
+publish-*/
+portable/
+portable-mcp/
+installer-stage/
+release/
+linux-stage*/
+
+# Compilação Android / chaves de assinatura (NUNCA subir keystore!)
+android/*/build/
+android/*/build*/
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Artefatos locais de build incremental e dados de sessão
+.build-cache-manifest.json
+*.log
+*.tmp
+Thumbs.db
+.DS_Store
