@@ -1323,7 +1323,39 @@
         if (el) el.textContent = data.report || "";
         break;
       }
+      case "bench-test-result": {
+        renderBenchTestReport(data);
+        break;
+      }
     }
+  }
+
+  function renderBenchTestReport(data) {
+    const badge = $("#bench-score-badge");
+    const summary = $("#bench-score-summary");
+    const list = $("#bench-checks-list");
+    const score = Number(data.score ?? 0);
+    if (badge) {
+      badge.textContent = `${score}/100 · ${data.grade || ""}`;
+      badge.className = `badge ${score >= 82 ? "active-status" : score >= 68 ? "warning-status" : "danger-status"}`;
+    }
+    if (summary) summary.textContent = data.summary || "";
+    if (!list) return;
+    const checks = Array.isArray(data.checks) ? data.checks : [];
+    if (!checks.length) {
+      list.innerHTML = `<div class="empty-state">Nenhum item retornado pelo diagnóstico.</div>`;
+      return;
+    }
+    list.innerHTML = checks.map(c => {
+      const cls = c.status === "ok" ? "active-status" : c.status === "warn" ? "warning-status" : "danger-status";
+      const lbl = c.status === "ok" ? "OK" : c.status === "warn" ? "Atenção" : "Falha";
+      return `<div class="driver-row">
+        <div class="driver-row-copy">
+          <strong>${escapeHtml(c.name)} <span class="badge ${cls}">${lbl} · ${c.points}/${c.maxPoints} pts</span></strong>
+          <small>${escapeHtml(c.category)} · ${escapeHtml(c.detail)}</small>
+        </div>
+      </div>`;
+    }).join("");
   }
 
   function renderSecurityScan(data) {
@@ -1843,6 +1875,9 @@
       case "security-scan-android": send("security-scan-android"); break;
       case "security-quick-clean": send("security-quick-clean"); break;
       case "security-scan-pc": send("security-scan-pc"); break;
+      case "bench-test-run": send("bench-test-run"); break;
+      case "bench-test-vibrate": send("bench-test-vibrate"); break;
+      case "bench-test-export": send("bench-test-export"); break;
       case "finance-list": send("finance-list"); break;
       case "finance-check-mdm": send("finance-check-mdm"); break;
       case "finance-provision-mdm": send("finance-provision-mdm", { id: "" }); break;

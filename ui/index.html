@@ -408,6 +408,27 @@
                 <div class="empty-state">Os alertas de segurança e botões de remoção rápida aparecerão aqui.</div>
               </div>
             </article>
+
+            <article class="card" style="margin-top:14px" id="bench-score-card">
+              <header class="section-heading">
+                <div>
+                  <h3>Teste Automatizado de Bancada &amp; Pontuação (0–100 · Estilo 3uTools)</h3>
+                  <p class="subtle-text">Avalia bateria/ciclos, integridade da tela, Knox/Verified Boot, touchscreen, sensores, câmeras, áudio, rede e memória — gerando pontuação real e laudo imprimível</p>
+                </div>
+                <div class="btn-row" style="margin-top:0">
+                  <button type="button" class="button primary compact" data-action="bench-test-run">Pontuar &amp; Testar Aparelho</button>
+                  <button type="button" class="button secondary compact" data-action="bench-test-vibrate">Testar Vibração</button>
+                  <button type="button" class="button ghost compact" data-action="bench-test-export">Laudo HTML</button>
+                </div>
+              </header>
+              <div class="health-summary-bar" id="bench-score-bar" aria-live="polite">
+                <span class="badge active-status" id="bench-score-badge" style="font-size:13px">Nota: — / 100</span>
+                <span class="subtle-text" id="bench-score-summary">Clique em Pontuar &amp; Testar Aparelho para rodar o check-up completo de entrada/saída via ADB.</span>
+              </div>
+              <div class="driver-catalog-list" id="bench-checks-list" style="margin-top:8px">
+                <div class="empty-state">Os 9 testes reais de hardware e a pontuação por componente aparecerão aqui.</div>
+              </div>
+            </article>
           </div>
 
           <!-- SUB-ABA PRO: WI-FI, ÁREA DE TRANSFERÊNCIA E NOTIFICAÇÕES -->

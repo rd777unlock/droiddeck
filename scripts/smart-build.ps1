@@ -62,7 +62,7 @@ if ((Test-Path $manifestPath) -and (-not $Force)) {
 }
 
 $modules = [ordered]@{
-    windows = @('DeviceHub.csproj','Program.cs','MainForm.cs','Models.cs','AdbService.cs','BackupService.cs','DeviceAiService.cs','DriverService.cs','EmbeddedScrcpyHost.cs','FinanceLockBetaService.cs','IosService.cs','IpswService.cs','KernelService.cs','McpBridgeServer.cs','PhoneHarnessService.cs','PhoneKeyboardBridgeService.cs','SecurityCleanerService.cs','UpdateService.cs','ui','installer\DroidDeck.iss')
+    windows = @('DeviceHub.csproj','Program.cs','MainForm.cs','Models.cs','AdbService.cs','BackupService.cs','BenchTestService.cs','DeviceAiService.cs','DriverService.cs','EmbeddedScrcpyHost.cs','FinanceLockBetaService.cs','IosService.cs','IpswService.cs','KernelService.cs','McpBridgeServer.cs','PhoneHarnessService.cs','PhoneKeyboardBridgeService.cs','SecurityCleanerService.cs','UpdateService.cs','ui','installer\DroidDeck.iss')
     mcp     = @('mcp\DroidDeck.Mcp.csproj','mcp\Program.cs','Models.cs','AdbService.cs','PhoneHarnessService.cs','BackupService.cs','IosService.cs')
     linux   = @('linux\DroidDeck.Linux.csproj','linux\Program.cs','linux\install-linux.sh','ui')
     android = @('android\DroidDeckAndroid\AndroidManifest.xml','android\DroidDeckAndroid\java','android\DroidDeckAndroid\res')

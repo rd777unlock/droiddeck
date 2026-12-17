@@ -152,6 +152,9 @@
 
     // IA Local
     'ai-refresh': { title: 'Atualizar Status da IA', desc: 'Verifica se o motor llama-server está instalado no celular e quais modelos .gguf existem lá.' },
+    'bench-test-run': { title: 'Teste de Bancada & Pontuação (0–100)', desc: 'Roda 9 testes reais de hardware (bateria/ciclos, tela/painel, Knox/Boot, touch, sensores, câmeras, áudio, rede e memória) e calcula nota estilo 3uTools.' },
+    'bench-test-vibrate': { title: 'Testar Vibração & Botão Físico', desc: 'Envia um pulso real de 300 ms ao motor de vibração e testa o retorno de volume no aparelho.' },
+    'bench-test-export': { title: 'Exportar Laudo de Pontuação (HTML)', desc: 'Gera um relatório imprimível com a nota 0–100, selo de classificação e tabela de hardware pronta para entregar ao cliente.' },
     'ai-auto-install-runtime': { title: 'Instalar Runtime Oficial (1 Clique)', desc: 'Baixa automaticamente a versão oficial ARM64 do llama-server (ggml-org/llama.cpp) e instala no Android via ADB.' },
     'ai-import-runtime': { title: 'Importar Runtime llama-server Manual', desc: 'Envia arquivos binários ARM64 locais do motor de IA para o celular.' },
     'ai-import-model': { title: 'Importar Modelo .gguf Local', desc: 'Envia um arquivo de modelo de IA (.gguf) do seu computador para o celular.' },

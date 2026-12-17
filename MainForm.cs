@@ -22,6 +22,8 @@ internal sealed class MainForm : Form
     private readonly KernelService _kernels = new();
     private readonly UpdateService _updater = new();
     private readonly DriverService _drivers = new();
+    private readonly BenchTestService _benchTest = new();
+    private BenchTestReport? _lastBenchReport;
     private PhoneKeyboardBridgeService? _keyboardBridge;
     private McpBridgeServer? _mcpBridge;
     private readonly WebView2 _webView = new() { Dock = DockStyle.Fill, DefaultBackgroundColor = Color.FromArgb(245, 245, 247) };
@@ -820,6 +822,9 @@ internal sealed class MainForm : Form
                 case "security-quick-clean": await SecurityQuickCleanAndroidAsync(); break;
                 case "security-scan-pc": await SecurityScanPcTransfersAsync(); break;
                 case "security-fix-item": await SecurityFixItemAsync(WebString(msg, "fixAction"), WebString(msg, "target")); break;
+                case "bench-test-run": await RunBenchTestAsync(); break;
+                case "bench-test-vibrate": await BenchTestVibrateAsync(); break;
+                case "bench-test-export": ExportBenchTestHtml(); break;
 
                 // Módulo BETA: Gestão de Vendas Parceladas & Bloqueio Contratual Oficial (MDM / Estilo PayJoy)
                 case "finance-list": SendFinanceListToUi(); break;
@@ -4237,6 +4242,69 @@ internal sealed class MainForm : Form
                     await SecurityScanAndroidAsync();
                 });
                 break;
+        }
+    }
+
+    // === TESTE AUTOMATIZADO DE BANCADA + PONTUAÇÃO ESTILO 3UTOOLS (0-100) ===
+    private async Task RunBenchTestAsync()
+    {
+        if (!TryGetDevice(out var serial)) return;
+        await RunBusyAsync("Executando Teste de Bancada & Pontuação (0–100)", async () =>
+        {
+            var name = _telemetry?.DisplayName ?? serial;
+            var ver = _telemetry?.AndroidVersion ?? "";
+            var report = await _benchTest.RunFullBenchTestAsync(_adb!, serial, name, ver, Log);
+            _lastBenchReport = report;
+            Log($"Bancada {name}: {report.Summary}");
+            PostUi(new
+            {
+                type = "bench-test-result",
+                serial = report.Serial,
+                deviceName = report.DeviceName,
+                score = report.Score,
+                grade = report.Grade,
+                passedCount = report.PassedCount,
+                warningCount = report.WarningCount,
+                failedCount = report.FailedCount,
+                batteryCycles = report.BatteryCycles,
+                displayAuthenticity = report.DisplayAuthenticity,
+                summary = report.Summary,
+                timestamp = report.Timestamp,
+                checks = report.Checks.Select(c => new { id = c.Id, category = c.Category, name = c.Name, status = c.Status, points = c.Points, maxPoints = c.MaxPoints, detail = c.Detail })
+            });
+            PostUi(new { type = "toast", message = report.Summary, error = report.FailedCount > 0 });
+        });
+    }
+
+    private async Task BenchTestVibrateAsync()
+    {
+        if (!TryGetDevice(out var serial)) return;
+        await RunBusyAsync("Enviando pulso físico de vibração e volume", async () =>
+        {
+            var msg = await _benchTest.TriggerVibrationAndBeepTestAsync(_adb!, serial);
+            Log("Teste físico: " + msg);
+            PostUi(new { type = "toast", message = msg });
+        });
+    }
+
+    private void ExportBenchTestHtml()
+    {
+        if (_lastBenchReport is null)
+        {
+            PostUi(new { type = "toast", message = "Execute primeiro o Teste de Bancada & Pontuação antes de exportar.", error = true });
+            return;
+        }
+        try
+        {
+            var outDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "DroidDeck-Laudos");
+            var path = _benchTest.ExportPrintableHtmlReport(_lastBenchReport, _settings.WorkshopName, outDir);
+            Log("Laudo de Pontuação salvo em " + path);
+            PostUi(new { type = "toast", message = "Laudo HTML salvo em Documentos\\DroidDeck-Laudos!" });
+            try { Process.Start(new ProcessStartInfo(path) { UseShellExecute = true }); } catch { }
+        }
+        catch (Exception ex)
+        {
+            PostUi(new { type = "toast", message = "Falha ao exportar laudo: " + ex.Message, error = true });
         }
     }
 
