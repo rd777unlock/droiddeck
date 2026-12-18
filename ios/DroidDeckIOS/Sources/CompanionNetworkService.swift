@@ -52,8 +52,9 @@ final class CompanionNetworkService: ObservableObject {
     private static func readModelIdentifier() -> String {
         var sys = utsname()
         uname(&sys)
-        return withUnsafePointer(to: &sys.machine) {
-            $0.withMemoryRebound(to: CChar.self, capacity: MemoryLayout.size(ofValue: sys.machine)) { String(cString: $0) }
+        return Mirror(reflecting: sys.machine).children.reduce(into: "") { acc, elem in
+            guard let val = elem.value as? Int8, val != 0 else { return }
+            acc.append(Character(UnicodeScalar(UInt8(val))))
         }
     }
 

@@ -18,6 +18,7 @@ Este documento mapeia **100% dos módulos e arquivos-fonte** do DroidDeck, expli
 | `KernelService.cs` | Operações de Fastboot, verificação de bootloader, suporte a flash de kernels/imagens e restauração multi-fabricante (Samsung, Motorola, Xiaomi, Pixel). |
 | `DriverService.cs` | Gerenciador direto de drivers USB (sem redirect): instala Google USB (`pnputil`), Platform-Tools, Samsung USB, Apple Mobile Device e WinUSB. |
 | `SecurityCleanerService.cs` | Módulo **Limpar Vírus & Ameaças (1 Clique)**: varre adware/limpadores falsos via ADB sem root, remove APKs suspeitos em Downloads, reativa Google Play Protect, limpa caches temporários e aciona varredura de pasta no PC via Windows Defender (`MpCmdRun.exe`). |
+| `BenchTestService.cs` | Módulo **Teste Automatizado de Bancada & Pontuação (0–100 · Estilo 3uTools)**: executa 9 verificações reais de hardware (ciclos/saúde de bateria, display/painel OEM, Knox `0x0`/Verified Boot, touch, sensores HAL, câmeras Camera2, áudio, rede e memória), pulso físico de vibração e laudo HTML imprimível. |
 | `FinanceLockBetaService.cs` | Módulo **Vendas Parceladas & Bloqueio Real MDM (Beta)**: armazena contratos locais, valida prontidão Android Enterprise, instala o APK acompanhante, provisiona `Device Owner` (`dpm set-device-owner`), aplica/remove Kiosk real e libera o vínculo na quitação (`clearDeviceOwnerApp`). |
 | `EmbeddedScrcpyHost.cs` | Integra o `scrcpy` diretamente dentro da janela WinForms com controle de FPS, bitrate, gravação MP4, desligamento de tela física e janela destacável. |
 | `PhoneKeyboardBridgeService.cs` | Sincronização de teclado PC → Android e área de transferência bidirecional. |
@@ -77,7 +78,8 @@ Este documento mapeia **100% dos módulos e arquivos-fonte** do DroidDeck, expli
 | `linux/DroidDeck.Linux.csproj` & `linux/Program.cs` | Servidor/host leve multiplataforma em .NET 10 para Linux x64 servindo a interface `ui/` e integrando ADB/MCP. |
 | `linux/install-linux.sh` | Script de instalação local no Linux (`~/.local/bin` + atalho `.desktop`). |
 | `ios/DroidDeckIOS/project.yml` & `Sources/*.swift` | Projeto SwiftUI nativo iOS (`DroidDeckApp`, `DeviceDashboardView`, `IpswCheckerView`, `PcBridgeView`, `CompanionNetworkService`). |
-| `.github/workflows/build-ios.yml` | Pipeline GitHub Actions (`macos-latest`) para gerar o projeto Xcode e compilar a versão iOS automaticamente na nuvem. |
+| `.github/workflows/build-ios.yml` & `auto-release.yml` | Pipelines GitHub Actions: compilação iOS (`macos-15`) + CI/CD automático Windows/Linux, checagem sintática JS (`node --check`) e auditoria de segredos. |
+| `README.md`, `README.pt-BR.md`, `README.ru.md` & `CREDITS.md` | Documentação trilíngue oficial (Inglês principal, Português BR e Russo), atribuições open-source (`Genymobile/scrcpy`, `llama.cpp`, `libimobiledevice`, `ipsw.me`) e matriz de verificação. |
 
 ---
 

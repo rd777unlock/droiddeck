@@ -23,7 +23,8 @@ android/*/build*/
 *.jks
 *.keystore
 
-# Artefatos locais de build incremental e dados de sessão
+# Artefatos locais de build incremental, agentes locais e dados de sessão
+.agents/
 .build-cache-manifest.json
 *.log
 *.tmp

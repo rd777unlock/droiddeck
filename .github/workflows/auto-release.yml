@@ -10,6 +10,10 @@ on:
       - 'LICENSE'
   workflow_dispatch:
 
+concurrency:
+  group: auto-release-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -21,22 +25,34 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Ler versão atual de UpdateService.cs
+      - name: Read current version from UpdateService.cs
         id: ver
         shell: bash
         run: |
           VER=$(grep -oP 'CurrentVersion\s*=\s*"\K[^"]+' UpdateService.cs | head -n 1)
-          echo "Versão detectada: $VER"
+          if [ -z "$VER" ]; then
+            echo "ERROR: Could not detect CurrentVersion in UpdateService.cs"
+            exit 1
+          fi
+          echo "Detected version: $VER"
           echo "version=$VER" >> "$GITHUB_OUTPUT"
 
-      - name: Auditoria automática de segredos e privacidade
+      - name: Validate JavaScript UI syntax
+        shell: bash
+        run: |
+          for f in ui/*.js; do
+            node --check "$f"
+          done
+          echo "All UI JavaScript files passed syntax validation."
+
+      - name: Security & secrets audit
         shell: bash
         run: |
           if grep -RIinE 'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|BEGIN (RSA |EC )?PRIVATE KEY' --exclude-dir=.git --exclude='*.jpg' --exclude='*.png' --exclude='*.ico' --exclude='auto-release.yml' .; then
-            echo "ERRO: credencial ou chave privada detectada no repositório!"
+            echo "ERROR: Secret or private key detected in repository!"
             exit 1
           fi
-          echo "Auditoria de segredos aprovada (0 vazamentos)."
+          echo "Security & secrets audit passed (0 leaks)."
 
   build-windows:
     needs: detect-and-audit
@@ -48,7 +64,7 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
-      - name: Compilar DroidDeck Windows x64 + MCP
+      - name: Build DroidDeck Windows x64 + MCP
         shell: pwsh
         run: |
           dotnet publish DeviceHub.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o publish-win
@@ -73,7 +89,7 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
-      - name: Compilar DroidDeck Linux x64 + MCP
+      - name: Build DroidDeck Linux x64 + MCP
         shell: bash
         run: |
           VER="${{ needs.detect-and-audit.outputs.version }}"
@@ -102,7 +118,7 @@ jobs:
           path: release-artifacts
           merge-multiple: true
 
-      - name: Publicar ou atualizar Release no GitHub automaticamente
+      - name: Publish or update GitHub Release automatically
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VER: ${{ needs.detect-and-audit.outputs.version }}
@@ -114,6 +130,6 @@ jobs:
           else
             gh release create "$TAG" release-artifacts/* \
               --title "DroidDeck ${VER}" \
-              --notes "Atualização automática DroidDeck ${VER} compilada e publicada via GitHub Actions." \
+              --notes "Automated DroidDeck ${VER} build published via GitHub Actions." \
               --latest
           fi
